@@ -1,0 +1,6 @@
+{
+  "name": "Koastal Art Club",
+  "description": "Hands-on coastal art and craft workshops in North Goa, India. Slow down, paint seashells, shape clay, and create handmade keepsakes with good company.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

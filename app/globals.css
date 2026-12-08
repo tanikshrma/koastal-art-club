@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-outfit), "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream-primary: #F8F1E6;
+  --color-cream-secondary: #F2E7D5;
+  --color-cream-warm: #FFF9EF;
+  --color-forest-primary: #10483D;
+  --color-forest-deep: #123B32;
+  --color-coastal-teal: #286D65;
+  --color-mustard: #BC6632;
+  --color-terracotta: #BC6632;
+  --color-ink: #252525;
+  --color-sand-border: #D8C5A8;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Base paper grain atmosphere matching coastal craft editorial design */
+.paper-texture {
+  background-color: #F8F1E6;
+  background-image:
+    radial-gradient(rgba(165, 138, 102, 0.055) 1px, transparent 0),
+    url('/images/textures/paper-grain.svg');
+  background-size: 28px 28px, 320px 320px;
+}
+
+.paper-texture-secondary {
+  background-color: #F2E7D5;
+  background-image:
+    radial-gradient(rgba(165, 138, 102, 0.065) 1px, transparent 0),
+    url('/images/textures/paper-grain.svg');
+  background-size: 26px 26px, 320px 320px;
+}
+
+/* Soft authentic Polaroid frame styling */
+.polaroid-frame {
+  background-color: #FFFDF8;
+  box-shadow:
+    0 14px 34px -10px rgba(34, 28, 18, 0.16),
+    0 4px 12px -2px rgba(34, 28, 18, 0.08),
+    inset 0 0 0 1px rgba(216, 197, 168, 0.45);
+}
+
+.polaroid-card-sm {
+  background-color: #FFFDF8;
+  box-shadow:
+    0 10px 24px -8px rgba(34, 28, 18, 0.15),
+    0 2px 8px -2px rgba(34, 28, 18, 0.07),
+    inset 0 0 0 1px rgba(216, 197, 168, 0.4);
+}
+
+/* Postage-stamp perforated scalloped card border & matching silhouette shadow */
+.stamp-card-wrap {
+  filter: drop-shadow(0 7px 14px rgba(42, 34, 22, 0.13))
+    drop-shadow(0 1px 3px rgba(42, 34, 22, 0.08));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stamp-card-wrap:hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 15px 24px rgba(16, 72, 61, 0.19))
+    drop-shadow(0 3px 6px rgba(42, 34, 22, 0.1));
+}
+
+.stamp-card-surface {
+  --stamp-r: 4px;
+  --stamp-s: 15px;
+  background-color: #FFFBF3;
+  -webkit-mask:
+    radial-gradient(var(--stamp-r) at 50% 0, #0000 96%, #000) 0 0 / var(--stamp-s) 100% round no-repeat,
+    radial-gradient(var(--stamp-r) at 50% 100%, #0000 96%, #000) 0 0 / var(--stamp-s) 100% round no-repeat,
+    radial-gradient(var(--stamp-r) at 0 50%, #0000 96%, #000) 0 0 / 100% var(--stamp-s) no-repeat round,
+    radial-gradient(var(--stamp-r) at 100% 50%, #0000 96%, #000) 0 0 / 100% var(--stamp-s) no-repeat round;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(var(--stamp-r) at 50% 0, #0000 96%, #000) 0 0 / var(--stamp-s) 100% round no-repeat,
+    radial-gradient(var(--stamp-r) at 50% 100%, #0000 96%, #000) 0 0 / var(--stamp-s) 100% round no-repeat,
+    radial-gradient(var(--stamp-r) at 0 50%, #0000 96%, #000) 0 0 / 100% var(--stamp-s) no-repeat round,
+    radial-gradient(var(--stamp-r) at 100% 50%, #0000 96%, #000) 0 0 / 100% var(--stamp-s) no-repeat round;
+  mask-composite: intersect;
+}
+
+@media (min-width: 640px) {
+  .stamp-card-surface {
+    --stamp-r: 5.5px;
+    --stamp-s: 19px;
+  }
+}
+
+/* Organic coastal teal textured paint banner */
+.teal-brush-surface {
+  background-color: #1B5D54;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(46, 126, 114, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse at 80% 75%, rgba(16, 72, 61, 0.6) 0%, transparent 65%),
+    url('/images/textures/paper-grain.svg');
+  background-size: cover, cover, 300px 300px;
+}
+
+/* Subtle horizontal scrollbar hiding for mobile/tablet carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Seamless infinite horizontal scroll marquee for Workshops (4 cards visible on desktop) */
+@keyframes koastal-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.workshop-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: koastal-marquee 34s linear infinite;
+}
+
+.workshop-marquee-viewport:hover .workshop-marquee-track,
+.workshop-marquee-viewport:focus-within .workshop-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-marquee-track {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
