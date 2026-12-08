@@ -1,12 +1,17 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { type WorkshopItem } from '@/data/koastal';
+import {
+  BRAND,
+  buildWhatsAppUrl,
+  WHATSAPP_MESSAGES,
+  type WorkshopItem,
+} from '@/data/koastal';
 import Header from './Header';
 import Hero from './Hero';
 import AboutSection from './AboutSection';
@@ -84,6 +89,7 @@ export default function KoastalLandingPage() {
   const scrollToSection = useCallback((sectionId: string) => {
     if (sectionId === 'home') {
       if (lenisRef.current) {
+        lenisRef.current.start();
         lenisRef.current.scrollTo(0, { duration: 1.15 });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -95,6 +101,7 @@ export default function KoastalLandingPage() {
     if (!el) return;
 
     if (lenisRef.current) {
+      lenisRef.current.start();
       lenisRef.current.scrollTo(el, { offset: -78, duration: 1.15 });
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -510,25 +517,36 @@ export default function KoastalLandingPage() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Floating Bottom "Book Your Spot" Button (Scroll-Revealed, No Container Background) */}
+      {/* Mobile Floating Bottom "WhatsApp Now" & "Call 9956666296" Buttons */}
       <AnimatePresence>
         {showMobileCta && !isAnyOverlayOpen && (
           <motion.div
-            key="mobile-floating-book-cta"
+            key="mobile-floating-contact-cta"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 lg:hidden"
           >
-            <button
-              type="button"
-              onClick={() => openEnquiry('Upcoming Beachside Workshops')}
-              className="pointer-events-auto flex w-full max-w-[360px] items-center justify-center gap-2 rounded-[4px] border border-[#FFF9EF]/22 bg-[#10483D] px-5 py-3.5 text-[14.5px] font-medium text-[#FFF9EF] hover:bg-[#123B32] active:scale-[0.98] shadow-[0_16px_32px_-8px_rgba(16,56,47,0.6)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
-            >
-              <span>Book Your Spot</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <div className="grid w-full max-w-[400px] grid-cols-2 gap-2.5">
+              <a
+                href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pointer-events-auto inline-flex items-center justify-center gap-1.5 min-[380px]:gap-2 rounded-[4px] border border-[#FFF9EF]/22 bg-[#10483D] px-3 min-[380px]:px-4 py-3 text-[13px] min-[380px]:text-[14px] font-medium text-[#FFF9EF] hover:bg-[#123B32] active:scale-[0.98] shadow-[0_16px_32px_-8px_rgba(16,56,47,0.6)] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp Now</span>
+              </a>
+
+              <a
+                href={BRAND.phoneHref}
+                className="pointer-events-auto inline-flex items-center justify-center gap-1.5 min-[380px]:gap-2 rounded-[4px] border border-[#10483D]/55 bg-[#FFF9EF] px-3 min-[380px]:px-4 py-3 text-[13px] min-[380px]:text-[14px] font-medium text-[#10483D] hover:bg-[#F2E7D5] active:scale-[0.98] shadow-[0_14px_28px_-8px_rgba(16,56,47,0.38)] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[#BC6632]" aria-hidden="true" />
+                <span>Call {BRAND.phoneRaw}</span>
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

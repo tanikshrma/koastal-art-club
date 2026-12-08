@@ -58,8 +58,8 @@ export default function WhyKoastal() {
             id="why-koastal-heading"
             className="mt-2.5 sm:mt-3.5 font-serif text-[clamp(2.05rem,7.8vw,3.1rem)] sm:text-[clamp(2.45rem,4vw,3.65rem)] font-normal leading-[1.08] tracking-[-0.01em] text-[#10483D] text-balance"
           >
-            A Little Art.{' '}
-            <span className="relative inline-block pb-1.5 sm:pb-2">
+            <span className="whitespace-nowrap">A Little Art.</span>{' '}
+            <span className="relative inline-block pb-1.5 sm:pb-2 whitespace-nowrap">
               A Lot of Joy.
               <span className="pointer-events-none absolute -bottom-0.5 left-0 right-0">
                 <MustardBrushUnderline className="w-full h-2.5 sm:h-3" />
@@ -73,7 +73,7 @@ export default function WhyKoastal() {
           </p>
         </div>
 
-        {/* Architectural Hairline Editorial Grid: 2x3 Left-Aligned on Mobile, 3x2 Centred on Desktop */}
+        {/* Architectural Hairline Editorial Grid: 2x3 Centred on Mobile, 3x2 Centred on Desktop */}
         <div className="mt-10 sm:mt-14 lg:mt-16 border-y border-[#D8C5A8]/85">
           <div className="grid grid-cols-2 lg:grid-cols-3">
             {WHY_KOASTAL_BENEFITS.map((item, idx) => {
@@ -85,13 +85,13 @@ export default function WhyKoastal() {
               return (
                 <div
                   key={item.id}
-                  className={`why-card-stagger group flex flex-col items-start lg:items-center text-left lg:text-center px-3.5 py-6 sm:px-7 sm:py-9 lg:px-9 lg:py-11 transition-colors duration-300 hover:bg-[#FFF9EF]/55 ${
+                  className={`why-card-stagger group flex flex-col items-center text-center px-3.5 py-6 sm:px-7 sm:py-9 lg:px-9 lg:py-11 transition-colors duration-300 hover:bg-[#FFF9EF]/55 ${
                     isLeftColMobile
-                      ? 'border-r border-[#D8C5A8]/70 lg:border-r-0'
+                      ? 'max-lg:border-r max-lg:border-[#D8C5A8]/75'
                       : ''
                   } ${
                     isNotLastRowMobile
-                      ? 'border-b border-[#D8C5A8]/70 lg:border-b-0'
+                      ? 'max-lg:border-b max-lg:border-[#D8C5A8]/75'
                       : ''
                   } ${
                     isNotLastColDesktop
@@ -104,7 +104,7 @@ export default function WhyKoastal() {
                   }`}
                 >
                   {/* Handcrafted Coastal Icon Medallion */}
-                  <div className="mb-4 sm:mb-5 flex h-12 w-12 sm:h-15 sm:w-15 items-center justify-center rounded-full border border-[#BC6632]/30 bg-[#FFF9EF]/85 text-[#BC6632] shadow-[0_6px_16px_-10px_rgba(188,102,50,0.35)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#BC6632]/75 group-hover:bg-[#FFF9EF]">
+                  <div className="mb-3.5 sm:mb-5 flex h-12 w-12 sm:h-15 sm:w-15 items-center justify-center rounded-full border border-[#BC6632]/30 bg-[#FFF9EF]/85 text-[#BC6632] shadow-[0_6px_16px_-10px_rgba(188,102,50,0.35)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#BC6632]/75 group-hover:bg-[#FFF9EF]">
                     {item.icon === 'palette' && (
                       <PaletteOutlineIcon className="h-6.5 w-6.5 sm:h-8 sm:w-8" />
                     )}
@@ -129,7 +129,7 @@ export default function WhyKoastal() {
                   </div>
 
                   {/* Editorial Serif Title */}
-                  <h3 className="font-serif text-[18.5px] sm:text-[23px] font-normal leading-[1.18] text-[#10483D]">
+                  <h3 className="font-serif text-[18px] sm:text-[23px] font-normal leading-[1.18] text-[#10483D] text-balance">
                     {item.title}
                   </h3>
 

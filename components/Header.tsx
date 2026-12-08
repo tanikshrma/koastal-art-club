@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { NAV_ITEMS } from '@/data/koastal';
-import { MustardBrushUnderline } from './CoastalIcons';
 import MobileMenu from './MobileMenu';
 
 interface HeaderProps {
@@ -22,10 +21,17 @@ export default function Header({
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const toggleMobileMenu = (nextOpen: boolean) => {
-    setMobileOpen(nextOpen);
-    onMobileMenuChange?.(nextOpen);
-  };
+  const toggleMobileMenu = useCallback(
+    (nextOpen: boolean) => {
+      setMobileOpen(nextOpen);
+      onMobileMenuChange?.(nextOpen);
+    },
+    [onMobileMenuChange]
+  );
+
+  const closeMobileMenu = useCallback(() => {
+    toggleMobileMenu(false);
+  }, [toggleMobileMenu]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,7 +76,7 @@ export default function Header({
             : 'bg-[#F8F1E6]/92 backdrop-blur-xs border-b border-[#D8C5A8]/35'
         }`}
       >
-        <div className="mx-auto flex h-[66px] sm:h-[74px] lg:h-[86px] max-w-[1380px] items-center justify-between gap-4 sm:gap-6 px-4 sm:px-8 lg:px-14 xl:px-[70px]">
+        <div className="mx-auto flex h-[66px] sm:h-[74px] lg:h-[86px] max-w-[1380px] items-center justify-between gap-2 sm:gap-6 px-4 sm:px-8 lg:px-14 xl:px-[70px]">
           {/* Left: Brand Emblem & Wordmark */}
           <a
             href="#home"
@@ -78,10 +84,10 @@ export default function Header({
               e.preventDefault();
               handleNavigate('#home', 'home');
             }}
-            className="flex items-center gap-2 shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] rounded-[4px]"
+            className="flex min-w-0 items-center gap-2 shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] rounded-[4px]"
             aria-label="Koastal Art Club Home"
           >
-            <div className="relative h-[44px] w-[44px] sm:h-[50px] sm:w-[50px] lg:h-[54px] lg:w-[54px] xl:h-[60px] xl:w-[60px] shrink-0 transition-transform duration-300 group-hover:scale-[1.04]">
+            <div className="relative h-[40px] w-[40px] min-[380px]:h-[44px] min-[380px]:w-[44px] sm:h-[50px] sm:w-[50px] lg:h-[54px] lg:w-[54px] xl:h-[60px] xl:w-[60px] shrink-0 transition-transform duration-300 group-hover:scale-[1.04]">
               <Image
                 src="/images/Koastal.png"
                 alt="Koastal Art Club logo"
@@ -92,7 +98,7 @@ export default function Header({
                 className="object-contain"
               />
             </div>
-            <span className="font-sans text-[14px] min-[390px]:text-[15px] sm:text-[16px] lg:text-[15px] xl:text-[16.5px] font-bold leading-none tracking-[0.08em] text-[#10483D] whitespace-nowrap">
+            <span className="font-serif text-[15.5px] min-[380px]:text-[17px] min-[410px]:text-[18.5px] sm:text-[20px] lg:text-[19px] xl:text-[21px] font-semibold leading-none tracking-[0.06em] text-[#10483D] whitespace-nowrap">
               KOASTAL ART CLUB
             </span>
           </a>
@@ -119,14 +125,6 @@ export default function Header({
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 w-[112%]"
-                      aria-hidden="true"
-                    >
-                      <MustardBrushUnderline className="w-full h-2.5" />
-                    </span>
-                  )}
                 </a>
               );
             })}
@@ -146,11 +144,12 @@ export default function Header({
             <button
               type="button"
               onClick={() => toggleMobileMenu(!mobileOpen)}
-              className="group relative inline-flex lg:hidden h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-[4px] border border-[#10483D]/22 bg-[#FFF9EF]/90 text-[#10483D] shadow-[0_4px_12px_-6px_rgba(16,72,61,0.22)] hover:border-[#10483D]/50 hover:bg-[#F2E7D5]/80 active:scale-[0.95] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+              className="group relative inline-flex lg:hidden h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[4px] bg-transparent text-[#10483D] active:scale-[0.94] transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
               aria-label={
                 mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
               }
               aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation-drawer"
             >
               <span
                 className="flex h-4 w-5 flex-col items-end justify-between"
@@ -186,7 +185,7 @@ export default function Header({
       <MobileMenu
         isOpen={mobileOpen}
         activeSection={activeSection}
-        onClose={() => toggleMobileMenu(false)}
+        onClose={closeMobileMenu}
         onNavigate={handleNavigate}
         onBookWorkshop={onBookWorkshop}
       />

@@ -3,18 +3,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
+  ChevronDown,
   Copy,
   ExternalLink,
   Info,
   Instagram,
   MessageCircle,
-  Phone,
   X,
 } from 'lucide-react';
 import {
   BRAND,
   buildWhatsAppUrl,
-  WHATSAPP_MESSAGES,
   WORKSHOP_SCHEDULE,
   WORKSHOPS,
 } from '@/data/koastal';
@@ -51,6 +50,7 @@ export default function EnquiryModal({
       ? initialTopic
       : 'Upcoming Beachside Workshops'
   );
+  const [topicOpen, setTopicOpen] = useState(false);
   const [groupSize, setGroupSize] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
@@ -58,6 +58,26 @@ export default function EnquiryModal({
   const [copied, setCopied] = useState(false);
 
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const topicContainerRef = useRef<HTMLDivElement>(null);
+  const topicOpenRef = useRef(false);
+
+  useEffect(() => {
+    topicOpenRef.current = topicOpen;
+  }, [topicOpen]);
+
+  useEffect(() => {
+    if (!topicOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        topicContainerRef.current &&
+        !topicContainerRef.current.contains(e.target as Node)
+      ) {
+        setTopicOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, [topicOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -66,7 +86,13 @@ export default function EnquiryModal({
       closeBtnRef.current?.focus();
     });
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (topicOpenRef.current) {
+          setTopicOpen(false);
+          return;
+        }
+        onClose();
+      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
@@ -79,13 +105,6 @@ export default function EnquiryModal({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
-
-  const quickWhatsAppMessage =
-    topic === 'Private Creative Workshop'
-      ? WHATSAPP_MESSAGES.privateWorkshop
-      : WORKSHOPS.some((w) => w.title === topic)
-        ? WHATSAPP_MESSAGES.forWorkshop(topic)
-        : WHATSAPP_MESSAGES.general;
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -186,36 +205,8 @@ export default function EnquiryModal({
 
         {/* Body */}
         <div className="overflow-y-auto px-6 py-5">
-          {/* Quick Direct Contact Strip (WhatsApp + Call) */}
-          <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <a
-              href={buildWhatsAppUrl(quickWhatsAppMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#10483D] px-4 py-2.5 text-[14px] font-medium text-[#FFF9EF] hover:bg-[#123B32] transition-colors"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp Now</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-            </a>
-
-            <a
-              href={BRAND.phoneHref}
-              className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-[#10483D]/55 bg-[#FFF9EF] px-4 py-2.5 text-[14px] font-medium text-[#10483D] hover:bg-[#F2E7D5] transition-colors"
-            >
-              <Phone className="h-4 w-4 shrink-0 text-[#BC6632]" aria-hidden="true" />
-              <span>Call {BRAND.phoneRaw}</span>
-            </a>
-          </div>
-
           {!draftPrepared ? (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              <p className="text-[14px] leading-[1.6] text-[#252525]/85">
-                Or compose a tailored workshop enquiry below — we&apos;ll format
-                your note so you can send it straight to us on WhatsApp or
-                Instagram.
-              </p>
-
               {/* Name */}
               <div>
                 <label
@@ -287,25 +278,71 @@ export default function EnquiryModal({
 
               {/* Interest & Group Size */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                <div className="sm:col-span-8">
+                <div ref={topicContainerRef} className="relative sm:col-span-8">
                   <label
-                    htmlFor="enquiry-topic"
+                    id="enquiry-topic-label"
                     className="block text-[13.5px] font-semibold text-[#10483D]"
                   >
                     Workshop or Experience
                   </label>
-                  <select
+                  <button
                     id="enquiry-topic"
-                    value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
-                    className="mt-1.5 w-full rounded-[4px] border border-[#D8C5A8] bg-[#FFF9EF] px-4 py-2.5 text-[15px] text-[#252525] focus:border-[#10483D] focus:outline-none"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={topicOpen}
+                    aria-labelledby="enquiry-topic-label enquiry-topic"
+                    onClick={() => setTopicOpen((prev) => !prev)}
+                    className={`mt-1.5 flex w-full items-center justify-between gap-2 rounded-[4px] border bg-[#FFF9EF] px-4 py-2.5 text-left text-[15px] text-[#252525] transition-colors cursor-pointer focus:outline-none ${
+                      topicOpen
+                        ? 'border-[#10483D]'
+                        : 'border-[#D8C5A8] focus:border-[#10483D]'
+                    }`}
                   >
-                    {TOPIC_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                    <span className="truncate">{topic}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[#10483D] transition-transform duration-200 ${
+                        topicOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {topicOpen && (
+                    <ul
+                      data-lenis-prevent
+                      role="listbox"
+                      aria-labelledby="enquiry-topic-label"
+                      className="absolute left-0 right-0 z-30 mt-1.5 max-h-[210px] overflow-y-auto rounded-[4px] border border-[#D8C5A8] bg-[#FFF9EF] py-1 shadow-[0_14px_30px_-10px_rgba(16,72,61,0.28)]"
+                    >
+                      {TOPIC_OPTIONS.map((opt) => {
+                        const isSelected = opt === topic;
+                        return (
+                          <li key={opt} role="option" aria-selected={isSelected}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTopic(opt);
+                                setTopicOpen(false);
+                              }}
+                              className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-[14.5px] transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#10483D] font-medium text-[#FFF9EF]'
+                                  : 'text-[#252525] hover:bg-[#F2E7D5] hover:text-[#10483D]'
+                              }`}
+                            >
+                              <span className="truncate">{opt}</span>
+                              {isSelected && (
+                                <Check
+                                  className="h-4 w-4 shrink-0 text-[#FFF9EF]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                 </div>
 
                 <div className="sm:col-span-4">

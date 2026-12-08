@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, Instagram, MapPin, Phone, X } from 'lucide-re
 import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import { BRAND, NAV_ITEMS } from '@/data/koastal';
-import { MustardBrushUnderline } from './CoastalIcons';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -23,6 +22,11 @@ export default function MobileMenu({
   onBookWorkshop,
 }: MobileMenuProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -31,7 +35,7 @@ export default function MobileMenu({
       closeBtnRef.current?.focus();
     });
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
@@ -41,12 +45,13 @@ export default function MobileMenu({
       window.removeEventListener('keydown', handleKeyDown);
       previousFocus?.focus?.();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <div
+          id="mobile-navigation-drawer"
           className="fixed inset-0 z-50 lg:hidden"
           role="dialog"
           aria-modal="true"
@@ -64,6 +69,7 @@ export default function MobileMenu({
 
           {/* Editorial Slide-Over Drawer */}
           <motion.div
+            data-lenis-prevent
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -94,17 +100,17 @@ export default function MobileMenu({
             </div>
 
             {/* Top Brand Bar */}
-            <div className="relative z-10 flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#D8C5A8]/70">
-              <div className="flex items-center gap-2.5">
+            <div className="relative z-10 flex items-center justify-between gap-2 px-5 sm:px-6 pt-5 pb-4 border-b border-[#D8C5A8]/70">
+              <div className="flex min-w-0 items-center gap-2">
                 <Image
                   src="/images/Koastal.png"
                   alt="Koastal Art Club logo"
-                  width={46}
-                  height={46}
+                  width={42}
+                  height={42}
                   referrerPolicy="no-referrer"
-                  className="h-[46px] w-[46px] object-contain shrink-0"
+                  className="h-[42px] w-[42px] object-contain shrink-0"
                 />
-                <span className="font-sans text-[14.5px] font-bold leading-none tracking-[0.08em] text-[#10483D] whitespace-nowrap">
+                <span className="font-serif text-[16px] min-[380px]:text-[18px] font-semibold leading-none tracking-[0.06em] text-[#10483D] whitespace-nowrap">
                   KOASTAL ART CLUB
                 </span>
               </div>
@@ -113,10 +119,10 @@ export default function MobileMenu({
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#10483D]/22 bg-[#FFF9EF]/90 text-[#10483D] shadow-[0_4px_12px_-6px_rgba(16,72,61,0.22)] hover:border-[#10483D]/50 hover:bg-[#F2E7D5] active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-[#10483D] transition-all cursor-pointer"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-transparent text-[#10483D] hover:text-[#BC6632] active:scale-[0.94] focus-visible:outline-2 focus-visible:outline-[#10483D] transition-colors cursor-pointer"
                 aria-label="Close navigation menu"
               >
-                <X className="h-5 w-5 stroke-[2]" />
+                <X className="h-6 w-6 stroke-[2]" />
               </button>
             </div>
 
@@ -142,8 +148,10 @@ export default function MobileMenu({
                       }}
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate(item.href, item.sectionId);
                         onClose();
+                        window.requestAnimationFrame(() => {
+                          onNavigate(item.href, item.sectionId);
+                        });
                       }}
                       className={`group flex items-center justify-between rounded-[4px] px-3.5 py-3 transition-all ${
                         isActive
@@ -151,16 +159,8 @@ export default function MobileMenu({
                           : 'border-l-[3px] border-transparent text-[#252525]/90 hover:bg-[#F2E7D5]/55 hover:text-[#10483D]'
                       }`}
                     >
-                      <span className="relative font-serif text-[25px] leading-[1.12] font-normal tracking-[-0.01em]">
+                      <span className="font-serif text-[25px] leading-[1.12] font-normal tracking-[-0.01em]">
                         {item.label}
-                        {isActive && (
-                          <span
-                            className="pointer-events-none absolute -bottom-1 left-0 w-full"
-                            aria-hidden="true"
-                          >
-                            <MustardBrushUnderline className="w-[82%] h-2" />
-                          </span>
-                        )}
                       </span>
 
                       <ArrowRight

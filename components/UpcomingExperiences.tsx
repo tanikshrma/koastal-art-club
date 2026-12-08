@@ -40,21 +40,6 @@ export default function UpcomingExperiences({
           />
         </div>
 
-        {/* Mobile & Tablet Left-Sweeping Deep Teal Textured Brushstroke Overlay */}
-        <div
-          className="teal-brush-reveal lg:hidden pointer-events-none select-none absolute -left-8 sm:-left-6 top-0 bottom-[74px] sm:bottom-[92px] w-[100%] min-[390px]:w-[96%] sm:w-[84%] z-10"
-          aria-hidden="true"
-        >
-          <Image
-            src="/images/Deep Teal Textured Brushstroke.png"
-            alt=""
-            fill
-            sizes="100vw"
-            referrerPolicy="no-referrer"
-            className="object-cover object-right"
-          />
-        </div>
-
         {/* Desktop Right-Side Goa Coastline Panorama with Organic Wavy Cream Mask */}
         <div className="hidden lg:block absolute inset-y-3 right-0 w-[68%] overflow-hidden">
           <Image
@@ -111,27 +96,42 @@ export default function UpcomingExperiences({
           </svg>
         </div>
 
-        {/* Desktop Left-Side Deep Teal Textured Brushstroke Image */}
-        <div
-          className="teal-brush-reveal hidden lg:block pointer-events-none select-none absolute inset-y-0 -left-[5%] w-[64%] xl:w-[61%] 2xl:w-[58%] z-10"
-          aria-hidden="true"
-        >
-          <Image
-            src="/images/Deep Teal Textured Brushstroke.png"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 64vw, 100vw"
-            referrerPolicy="no-referrer"
-            className="object-cover object-right"
-          />
-        </div>
-
         {/* Main Content Container */}
-        <div className="relative z-20 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-14 xl:px-[70px]">
+        <div className="relative z-20 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-14 xl:px-[70px] pt-4 sm:pt-5 lg:pt-4 pb-20 sm:pb-24 lg:pb-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            {/* Left Copy Column Sitting Inside the Deep Teal Brushstroke */}
-            <div className="lg:col-span-6 xl:col-span-6 relative reveal-section pt-10 pb-24 sm:pt-12 sm:pb-28 lg:py-16">
-              <div className="max-w-[88%] sm:max-w-[76%] lg:max-w-[520px]">
+            {/* Left Copy Column With Perfectly Aligned Deep Teal Brushstroke Background */}
+            <div className="lg:col-span-6 relative pt-14 pb-14 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-16">
+              {/* Mobile & Tablet Deep Teal Brushstroke Wrapping the Copy Block */}
+              <div
+                className="teal-brush-reveal lg:hidden pointer-events-none select-none absolute -top-4 -bottom-3 -left-10 -right-10 sm:-left-12 sm:-right-8 z-0"
+                aria-hidden="true"
+              >
+                <Image
+                  src="/images/Deep Teal Textured Brushstroke.png"
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  referrerPolicy="no-referrer"
+                  className="object-fill"
+                />
+              </div>
+
+              {/* Desktop Deep Teal Brushstroke Spanning Past the Left Viewport & Bristling Over Coastline */}
+              <div
+                className="teal-brush-reveal hidden lg:block pointer-events-none select-none absolute -top-4 -bottom-3 -left-28 xl:-left-36 2xl:-left-44 -right-28 xl:-right-36 z-0"
+                aria-hidden="true"
+              >
+                <Image
+                  src="/images/Deep Teal Textured Brushstroke.png"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 68vw, 100vw"
+                  referrerPolicy="no-referrer"
+                  className="object-fill"
+                />
+              </div>
+
+              <div className="relative z-10 reveal-section max-w-[520px]">
                 <p className="text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#F2B488]">
                   MAKE TIME FOR CREATIVITY
                 </p>
@@ -163,13 +163,13 @@ export default function UpcomingExperiences({
                   </span>
                 </h2>
 
-                <p className="mt-3 sm:mt-3.5 max-w-[340px] sm:max-w-[440px] text-[13.5px] sm:text-[15.5px] lg:text-[16px] leading-[1.58] sm:leading-[1.66] text-[#FFF9EF]/92">
+                <p className="mt-3 sm:mt-3.5 max-w-[340px] sm:max-w-[440px] text-[13.5px] sm:text-[15.5px] lg:text-[16px] leading-[1.58] sm:leading-[1.66] text-[#FFF9EF]/95">
                   Make your Wednesdays and Saturdays a little more colourful
                   with hands-on art experiences by the beach.
                 </p>
 
                 {/* Workshop Schedule & Venue Details */}
-                <dl className="mt-4 sm:mt-5 space-y-2 border-t border-[#FFF9EF]/18 pt-3.5 text-[12.5px] sm:text-[14px] text-[#FFF9EF]">
+                <dl className="mt-4 sm:mt-5 space-y-2 border-t border-[#FFF9EF]/20 pt-3.5 text-[12.5px] sm:text-[14px] text-[#FFF9EF]">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                     <div className="inline-flex items-center gap-2 font-medium">
                       <Calendar
@@ -188,7 +188,7 @@ export default function UpcomingExperiences({
                       <dd>{WORKSHOP_SCHEDULE.time}</dd>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2 text-[#FFF9EF]/92">
+                  <div className="flex items-start gap-2 text-[#FFF9EF]/95">
                     <MapPin
                       className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#F2B488]"
                       aria-hidden="true"
@@ -199,32 +199,32 @@ export default function UpcomingExperiences({
                 </dl>
 
                 {/* Supporting Micro-Highlights */}
-                <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.09em] uppercase text-[#FFF9EF]/80">
+                <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.09em] uppercase text-[#FFF9EF]/85">
                   <span>{WORKSHOP_SCHEDULE.experience}</span>
-                  <span className="text-[#BC6632]" aria-hidden="true">
+                  <span className="text-[#F2B488]" aria-hidden="true">
                     &bull;
                   </span>
                   <span>{WORKSHOP_SCHEDULE.materials}</span>
                 </p>
-              </div>
 
-              <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={onBookSpot}
-                  className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-[4px] border border-[#FFF9EF]/75 bg-[#F8F1E6] px-4 min-[375px]:px-5 sm:px-6 py-2.5 sm:py-3 text-[12.5px] min-[375px]:text-[13.5px] sm:text-[15px] font-semibold text-[#10483D] hover:bg-[#FFF9EF] hover:border-[#BC6632] active:scale-[0.98] transition-all cursor-pointer shadow-[0_12px_26px_-10px_rgba(8,32,26,0.5)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF9EF]"
-                >
-                  <span>Book Your Spot</span>
-                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#BC6632] transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
+                <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={onBookSpot}
+                    className="group inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-[4px] border border-[#FFF9EF]/75 bg-[#F8F1E6] px-4 min-[375px]:px-5 sm:px-6 py-2.5 sm:py-3 text-[12.5px] min-[375px]:text-[13.5px] sm:text-[15px] font-semibold text-[#10483D] hover:bg-[#FFF9EF] hover:border-[#BC6632] active:scale-[0.98] transition-all cursor-pointer shadow-[0_12px_26px_-10px_rgba(8,32,26,0.5)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF9EF]"
+                  >
+                    <span>Book Your Spot</span>
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#BC6632] transition-transform duration-300 group-hover:translate-x-1" />
+                  </button>
 
-                <a
-                  href={BRAND.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-[#FFF9EF]/50 bg-[#10483D]/35 px-4 sm:px-5 py-2.5 sm:py-3 text-[12.5px] min-[375px]:text-[13.5px] sm:text-[14.5px] font-medium text-[#FFF9EF] hover:bg-[#FFF9EF]/15 hover:border-[#FFF9EF] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF9EF]"
-                >
-                  <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#F2B488]" aria-hidden="true" />
-                  <span>Call for Details</span>
-                </a>
+                  <a
+                    href={BRAND.phoneHref}
+                    className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-[#FFF9EF]/55 bg-[#10483D]/55 px-4 sm:px-5 py-2.5 sm:py-3 text-[12.5px] min-[375px]:text-[13.5px] sm:text-[14.5px] font-medium text-[#FFF9EF] hover:bg-[#FFF9EF]/18 hover:border-[#FFF9EF] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF9EF]"
+                  >
+                    <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#F2B488]" aria-hidden="true" />
+                    <span>Call for Details</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -189,13 +189,19 @@ export default function AboutSection({
                 HELLO, CREATIVE SOUL!
               </p>
 
-              <h2 className="mt-2.5 sm:mt-3.5 font-serif text-[clamp(2.05rem,7.8vw,3.1rem)] sm:text-[clamp(2.45rem,4vw,3.65rem)] font-normal leading-[1.08] tracking-[-0.01em] text-[#10483D] text-balance">
-                More Than Art.
-                <br />
-                <span className="relative inline-block pb-1.5 sm:pb-2">
-                  It&apos;s a Feeling.
-                  <span className="pointer-events-none absolute -bottom-0.5 left-0 right-0">
-                    <MustardBrushUnderline className="w-full h-2.5 sm:h-3" />
+              <h2 className="mt-2.5 sm:mt-3.5 font-serif text-[clamp(2rem,7.5vw,3.1rem)] sm:text-[clamp(2.45rem,4vw,3.65rem)] font-normal leading-[1.08] tracking-[-0.01em] text-[#10483D] text-balance">
+                More Than Art.{' '}
+                <br className="hidden lg:inline" />
+                <span className="lg:relative lg:inline-block lg:pb-2">
+                  It&apos;s a{' '}
+                  <span className="relative inline-block pb-1.5 lg:pb-0">
+                    Feeling.
+                    <span className="pointer-events-none absolute -bottom-0.5 left-0 right-0 lg:hidden">
+                      <MustardBrushUnderline className="w-full h-2.5" />
+                    </span>
+                  </span>
+                  <span className="pointer-events-none hidden lg:block absolute -bottom-0.5 left-0 right-0">
+                    <MustardBrushUnderline className="w-full h-3" />
                   </span>
                 </span>
               </h2>

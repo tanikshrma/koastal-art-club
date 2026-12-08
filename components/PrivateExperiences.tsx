@@ -30,13 +30,19 @@ export default function PrivateExperiences({
               MAKE IT YOUR OWN
             </p>
 
-            <h2 className="mt-2.5 sm:mt-3.5 font-serif text-[clamp(2.05rem,7.8vw,3.1rem)] sm:text-[clamp(2.45rem,4vw,3.65rem)] font-normal leading-[1.08] tracking-[-0.01em] text-[#10483D] text-balance">
-              Your People.
-              <br />
-              <span className="relative inline-block pb-1.5 sm:pb-2">
-                Your Creative Experience.
-                <span className="pointer-events-none absolute -bottom-0.5 left-0 right-0">
-                  <MustardBrushUnderline className="w-full h-2.5 sm:h-3" />
+            <h2 className="mt-2.5 sm:mt-3.5 font-serif text-[clamp(2rem,7.5vw,3.1rem)] sm:text-[clamp(2.45rem,4vw,3.65rem)] font-normal leading-[1.08] tracking-[-0.01em] text-[#10483D] text-balance">
+              Your People.{' '}
+              <br className="hidden lg:inline" />
+              <span className="lg:relative lg:inline-block lg:pb-2">
+                Your Creative{' '}
+                <span className="relative inline-block pb-1.5 lg:pb-0">
+                  Experience.
+                  <span className="pointer-events-none absolute -bottom-0.5 left-0 right-0 lg:hidden">
+                    <MustardBrushUnderline className="w-full h-2.5" />
+                  </span>
+                </span>
+                <span className="pointer-events-none hidden lg:block absolute -bottom-0.5 left-0 right-0">
+                  <MustardBrushUnderline className="w-full h-3" />
                 </span>
               </span>
             </h2>
@@ -52,11 +58,11 @@ export default function PrivateExperiences({
               to your preferred creative activity
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={onPlanPrivateWorkshop}
-                className="inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#10483D] px-5 sm:px-7 py-3 sm:py-3.5 text-[13.5px] sm:text-[15px] font-medium text-[#FFF9EF] hover:bg-[#123B32] active:scale-[0.98] transition-all cursor-pointer shadow-[0_8px_20px_-10px_rgba(16,72,61,0.55)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#10483D] px-5 sm:px-7 py-3 sm:py-3.5 text-[13.5px] sm:text-[15px] font-medium text-[#FFF9EF] hover:bg-[#123B32] active:scale-[0.98] transition-all cursor-pointer shadow-[0_8px_20px_-10px_rgba(16,72,61,0.55)] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
               >
                 <span>Enquire About Private Workshops</span>
                 <ArrowRight className="h-4 w-4" />
@@ -66,7 +72,7 @@ export default function PrivateExperiences({
                 href={privateWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-[#10483D]/55 bg-[#FFF9EF]/85 px-5 py-3 sm:py-3.5 text-[13.5px] sm:text-[14.5px] font-medium text-[#10483D] hover:bg-[#10483D] hover:text-[#FFF9EF] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-[#10483D]/55 bg-[#FFF9EF]/85 px-5 py-3 sm:py-3.5 text-[13.5px] sm:text-[14.5px] font-medium text-[#10483D] hover:bg-[#10483D] hover:text-[#FFF9EF] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>WhatsApp Us</span>

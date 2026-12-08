@@ -78,33 +78,31 @@ export default function Footer({
         {/* Footer Grid: Logo & Tagline full-width on mobile, Explore + Let's Connect side-by-side in 1 row on mobile, 4 columns on desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 sm:gap-x-8 gap-y-9 lg:gap-y-0 lg:gap-x-0 lg:pr-24 xl:pr-44 2xl:pr-56">
           {/* Column 1: Koastal Art Club Logo */}
-          <div className="footer-col-stagger col-span-2 lg:col-span-3 lg:pr-8 lg:border-r lg:border-[#D8C5A8]/75 flex items-start">
+          <div className="footer-col-stagger col-span-2 lg:col-span-4 lg:pr-6 lg:border-r lg:border-[#D8C5A8]/75 flex items-start">
             <button
               type="button"
               onClick={scrollToTop}
-              className="flex items-center gap-2.5 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] rounded-[4px]"
+              className="flex items-center gap-2 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] rounded-[4px]"
               aria-label="Scroll back to top of Koastal Art Club"
             >
-              <div className="relative h-[58px] w-[58px] sm:h-[64px] sm:w-[64px] lg:h-[68px] lg:w-[68px] shrink-0 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-[50px] w-[50px] sm:h-[54px] sm:w-[54px] xl:h-[60px] xl:w-[60px] shrink-0 transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/images/Koastal.png"
                   alt="Koastal Art Club logo"
                   fill
-                  sizes="68px"
+                  sizes="(min-width: 1280px) 60px, (min-width: 640px) 54px, 50px"
                   referrerPolicy="no-referrer"
                   className="object-contain"
                 />
               </div>
-              <span className="font-serif text-[19px] sm:text-[20px] font-bold leading-[1.04] tracking-[0.04em] text-[#10483D]">
-                KOASTAL
-                <br />
-                ART CLUB
+              <span className="font-serif text-[17px] min-[390px]:text-[18.5px] sm:text-[20px] lg:text-[18.5px] xl:text-[20.5px] font-semibold leading-none tracking-[0.06em] text-[#10483D] whitespace-nowrap">
+                KOASTAL ART CLUB
               </span>
             </button>
           </div>
 
           {/* Column 2: Tagline, Collaboration & Schedule */}
-          <div className="footer-col-stagger col-span-2 lg:col-span-4 lg:px-8 lg:border-r lg:border-[#D8C5A8]/75 flex flex-col justify-between gap-3.5 sm:gap-4">
+          <div className="footer-col-stagger col-span-2 lg:col-span-3 lg:px-6 lg:border-r lg:border-[#D8C5A8]/75 flex flex-col justify-between gap-3.5 sm:gap-4">
             <div>
               <p className="font-serif italic text-[20px] sm:text-[22px] leading-[1.35] text-[#10483D] max-w-[360px] lg:max-w-none">
                 {BRAND.tagline}
@@ -133,7 +131,7 @@ export default function Footer({
           </div>
 
           {/* Column 3: Explore (Left half of row on mobile) */}
-          <div className="footer-col-stagger col-span-1 lg:col-span-2 lg:px-8 lg:border-r lg:border-[#D8C5A8]/75">
+          <div className="footer-col-stagger col-span-1 lg:col-span-2 lg:px-6 lg:border-r lg:border-[#D8C5A8]/75">
             <h3 className="font-serif text-[18px] sm:text-[19px] font-normal tracking-[0.01em] text-[#10483D]">
               Explore
             </h3>
@@ -153,7 +151,7 @@ export default function Footer({
           </div>
 
           {/* Column 4: Let's Connect (Right half of row on mobile) */}
-          <div className="footer-col-stagger col-span-1 lg:col-span-3 lg:pl-8">
+          <div className="footer-col-stagger col-span-1 lg:col-span-3 lg:pl-6">
             <h3 className="font-serif text-[18px] sm:text-[19px] font-normal tracking-[0.01em] text-[#10483D]">
               Let&apos;s Connect
             </h3>
