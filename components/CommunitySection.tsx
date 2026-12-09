@@ -12,11 +12,11 @@ export default function CommunitySection() {
 
   return (
     <div className="reveal-section flex flex-col sm:flex-row items-center sm:items-start gap-7 xl:gap-9 lg:pr-8 xl:pr-12">
-      {/* Organic Hand-Torn Cutout Photograph of Hands Painting a Decorative Seashell */}
+      {/* Organic Hand-Torn Cutout Photograph of Painted Portrait Craft Close-Up */}
       <div className="community-portrait-reveal relative h-52 w-52 sm:h-56 sm:w-56 xl:h-[248px] xl:w-[248px] shrink-0">
         <Image
-          src="/images/Hands Painting a Decorative Seashell.png"
-          alt="Hands painting a delicate teal and cream botanical design on a decorative seashell over beach sand"
+          src="/images/Painted Portrait Cookie Close-Up.png"
+          alt="Hand painting a scalloped coral-pink floral portrait tray with delicate botanical accents over coastal beach sand"
           fill
           sizes="(min-width: 1280px) 256px, 224px"
           referrerPolicy="no-referrer"

@@ -82,7 +82,7 @@ export default function GallerySection({
               className={`gallery-polaroid-stagger polaroid-card-sm group relative block w-full rounded-[4px] p-2 sm:p-3 pb-6 sm:pb-9 text-left cursor-pointer transition-all duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] last:col-span-2 last:max-w-[54%] last:mx-auto md:last:col-span-1 md:last:max-w-none ${photo.rotationClass}`}
               aria-label={`Open gallery photo: ${photo.alt}`}
             >
-              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-[2px] bg-[#E7D8BE]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-[#E7D8BE]">
                 <Image
                   src={photo.src}
                   alt={photo.alt}

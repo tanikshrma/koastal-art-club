@@ -131,32 +131,7 @@ html.lenis body {
   scrollbar-width: none;
 }
 
-/* Seamless infinite horizontal scroll marquee for Workshops (4 cards visible on desktop) */
-@keyframes koastal-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.workshop-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: koastal-marquee 34s linear infinite;
-}
-
-.workshop-marquee-viewport:hover .workshop-marquee-track,
-.workshop-marquee-viewport:focus-within .workshop-marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .workshop-marquee-track {
-    animation: none !important;
-  }
   html {
     scroll-behavior: auto;
   }

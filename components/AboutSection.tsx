@@ -123,8 +123,8 @@ export default function AboutSection({
               <div className="polaroid-reveal polaroid-frame relative -rotate-[2deg] lg:-rotate-[2.4deg] rounded-[4px] p-2.5 sm:p-4 pb-8 sm:pb-12 transition-transform duration-500 hover:-rotate-[1deg]">
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9DEC8]">
                   <Image
-                    src="/images/about/outdoor-workshop.webp"
-                    alt="Friends laughing and painting seashells together at an outdoor Koastal Art Club workshop in Goa"
+                    src="/images/Coastal Shell Palette Artistry.png"
+                    alt="Two signature Koastal Art Club artist palettes filled with painted scallop shell wells, pearls, and fine brushes in warm coastal light"
                     fill
                     sizes="(min-width: 1024px) 46vw, 92vw"
                     referrerPolicy="no-referrer"

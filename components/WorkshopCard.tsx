@@ -25,7 +25,7 @@ export default function WorkshopCard({
   );
 
   return (
-    <article className="workshop-card-item stamp-card-wrap group h-full w-full">
+    <article className="workshop-card-item group h-full w-full">
       <div className="stamp-card-surface flex h-full w-full flex-col p-2.5 sm:p-3.5 lg:p-4">
         {/* Clickable Preview Area Opening Full Workshop Details */}
         <button
@@ -36,7 +36,7 @@ export default function WorkshopCard({
           aria-label={`View details for ${workshop.title} workshop`}
         >
           {/* Framed Upper Photograph Inside Stamp Margin */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-[#E7D8BE]">
+          <div className="relative aspect-square w-full overflow-hidden rounded-[4px] bg-[#E7D8BE]">
             <Image
               src={workshop.image}
               alt={workshop.imageAlt}

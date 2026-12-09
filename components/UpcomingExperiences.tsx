@@ -23,9 +23,10 @@ export default function UpcomingExperiences({
         {/* Mobile & Tablet Full-Bleed Goa Coastline Panorama Showing Palm Headland & Golden Beach Below Brushstroke */}
         <div className="lg:hidden absolute inset-x-0 bottom-0 top-10 sm:top-8 overflow-hidden pointer-events-none select-none">
           <Image
-            src="/images/experiences/goa-coastline.webp"
-            alt="Panoramic view of Goa coastline with swaying palm trees, turquoise ocean waves, and golden beach sand"
+            src="/images/experiences/beachside-creative-escape.jpg"
+            alt="Beachside creative workshop table on golden Goa sand with painted canvases, colorful scallop shells, brushes, palm trees, and ocean waves at sunset"
             fill
+            quality={95}
             sizes="100vw"
             referrerPolicy="no-referrer"
             className="object-cover object-[72%_bottom]"
@@ -43,9 +44,10 @@ export default function UpcomingExperiences({
         {/* Desktop Right-Side Goa Coastline Panorama with Organic Wavy Cream Mask */}
         <div className="hidden lg:block absolute inset-y-3 right-0 w-[68%] overflow-hidden">
           <Image
-            src="/images/experiences/goa-coastline.webp"
-            alt="Panoramic view of Goa coastline with swaying palm trees, turquoise ocean waves, and golden beach sand"
+            src="/images/experiences/beachside-creative-escape.jpg"
+            alt="Beachside creative workshop table on golden Goa sand with painted canvases, colorful scallop shells, brushes, palm trees, and ocean waves at sunset"
             fill
+            quality={95}
             sizes="(min-width: 1024px) 68vw, 100vw"
             referrerPolicy="no-referrer"
             className="object-cover object-center parallax-banner-img"

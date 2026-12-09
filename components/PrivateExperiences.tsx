@@ -143,8 +143,8 @@ export default function PrivateExperiences({
               <div className="polaroid-reveal polaroid-frame relative rotate-[2deg] rounded-[4px] p-2.5 sm:p-4 pb-8 sm:pb-12 transition-transform duration-500 hover:rotate-[0.6deg]">
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9DEC8]">
                   <Image
-                    src="/images/experiences/private-workshop.webp"
-                    alt="Group of friends enjoying a private outdoor painting workshop surrounded by tropical palms in Goa"
+                    src="/images/Cozy Shell Painting Workshop.png"
+                    alt="Friends gathered around a wooden workshop table smiling and painting colourful seashells together during a Koastal Art Club session"
                     fill
                     sizes="(min-width: 1024px) 50vw, 92vw"
                     referrerPolicy="no-referrer"

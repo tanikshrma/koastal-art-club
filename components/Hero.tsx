@@ -53,35 +53,38 @@ export default function Hero({
         />
       </div>
 
-      {/* Desktop Full-Bleed Panoramic Hero Artwork (public/images/hero.png) */}
+      {/* Desktop Full-Bleed Panoramic Hero Artwork (Sunlit Beach Fans and Shells.png) */}
       <div className="hidden lg:block pointer-events-none absolute inset-0 select-none hero-image-reveal">
-        <Image
-          src="/images/hero.png"
-          alt="Sunlit Goa beach sand framed by tropical palm fronds with colourful hand-painted seashells, paintbrushes in a glass jar, bright paint pots, and a coastal starfish"
-          fill
-          loading="eager"
-          sizes="100vw"
-          referrerPolicy="no-referrer"
-          className="object-cover object-right xl:object-center hero-parallax-img"
-        />
+        <div className="absolute -top-[8%] inset-x-0 bottom-0 hero-parallax-img">
+          <Image
+            src="/images/hero/sunlit-beach.png"
+            alt="Sunlit Goa beach sand under palm shadows with colourful hand-painted scallop shells, paintbrushes in a glass jar, bright paint pots, and a coastal starfish"
+            fill
+            loading="eager"
+            quality={95}
+            sizes="100vw"
+            referrerPolicy="no-referrer"
+            className="object-cover object-right-bottom"
+          />
+        </div>
 
         {/* Subtle Left-Side Warm Beige Gradient Behind Hero Copy on All Desktop Widths */}
         <div
-          className="absolute inset-y-0 left-0 w-[62%] xl:w-[58%]"
+          className="absolute inset-y-0 left-0 w-[50%] xl:w-[46%]"
           aria-hidden="true"
           style={{
             background:
-              'linear-gradient(90deg, rgba(248, 241, 230, 0.9) 0%, rgba(245, 234, 216, 0.78) 48%, rgba(245, 234, 216, 0.38) 76%, rgba(245, 234, 216, 0) 100%)',
+              'linear-gradient(90deg, rgba(248, 241, 230, 0.72) 0%, rgba(245, 234, 216, 0.48) 54%, rgba(245, 234, 216, 0) 100%)',
           }}
         />
 
         {/* Seamless Bottom Edge Blend Into Shared Paper Canvas (#F8F1E6) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-12"
+          className="absolute inset-x-0 bottom-0 h-10"
           aria-hidden="true"
           style={{
             background:
-              'linear-gradient(to top, #F8F1E6 0%, rgba(248, 241, 230, 0.72) 42%, rgba(248, 241, 230, 0) 100%)',
+              'linear-gradient(to top, #F8F1E6 0%, rgba(248, 241, 230, 0.65) 42%, rgba(248, 241, 230, 0) 100%)',
           }}
         />
       </div>

@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { WORKSHOPS, type WorkshopItem } from '@/data/koastal';
 import { MustardBrushUnderline } from './CoastalIcons';
 import WorkshopCard from './WorkshopCard';
@@ -15,6 +15,93 @@ export default function WorkshopSection({
   onSelectWorkshop,
   onBookSpot,
 }: WorkshopSectionProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const dragStateRef = useRef({
+    isDown: false,
+    startX: 0,
+    scrollLeft: 0,
+    hasDragged: false,
+  });
+
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const updateScrollState = useCallback(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = container;
+    setCanScrollPrev(scrollLeft > 8);
+    setCanScrollNext(scrollLeft + clientWidth < scrollWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const handleResize = () => updateScrollState();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [updateScrollState]);
+
+  const scrollByCard = useCallback((direction: 'prev' | 'next') => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const firstCard = cardRefs.current[0];
+    const gap = window.innerWidth >= 1024 ? 24 : window.innerWidth >= 640 ? 20 : 14;
+    const step = firstCard ? firstCard.offsetWidth + gap : 300;
+
+    container.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  }, []);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      scrollLeft: container.scrollLeft,
+      hasDragged: false,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    const container = scrollContainerRef.current;
+    if (!state.isDown || !container) return;
+
+    const deltaX = e.clientX - state.startX;
+    if (Math.abs(deltaX) > 6 && !state.hasDragged) {
+      state.hasDragged = true;
+      setIsDragging(true);
+    }
+    if (state.hasDragged) {
+      container.scrollLeft = state.scrollLeft - deltaX;
+    }
+  };
+
+  const handlePointerUpOrLeave = () => {
+    dragStateRef.current.isDown = false;
+    setIsDragging(false);
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (dragStateRef.current.hasDragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragStateRef.current.hasDragged = false;
+    }
+  };
+
   return (
     <section
       id="workshops"
@@ -43,71 +130,75 @@ export default function WorkshopSection({
           </p>
         </div>
 
-        {/* Mobile & Tablet: Clean 2-Column Stamp Card Grid (7th Card Centred Elegantly on 2-Col Mobile) */}
-        <div
-          className="lg:hidden reveal-section mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-3 gap-3 min-[400px]:gap-3.5 sm:gap-5"
-          aria-label="Workshop offerings"
-        >
-          {WORKSHOPS.map((workshop) => (
-            <div
-              key={workshop.id}
-              className="h-full last:col-span-2 last:max-w-[68%] last:mx-auto last:w-full md:last:col-span-1 md:last:max-w-none"
-            >
-              <WorkshopCard workshop={workshop} onSelect={onSelectWorkshop} />
-            </div>
-          ))}
-        </div>
+        {/* Horizontal Card Scroll Showcase (Touch Swipe, Mouse Drag & Side Arrow Controls) */}
+        <div className="reveal-section relative mt-8 sm:mt-10 lg:mt-12">
+          {/* Left-Center Arrow Button with Blurred Backdrop */}
+          <button
+            type="button"
+            onClick={() => scrollByCard('prev')}
+            disabled={!canScrollPrev}
+            aria-label="Scroll to previous workshop"
+            className="absolute left-2 sm:-left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#10483D]/25 bg-[#FFF9EF]/70 backdrop-blur-md text-[#10483D] shadow-[0_8px_22px_-4px_rgba(16,72,61,0.24)] transition-all hover:bg-[#10483D]/90 hover:text-[#FFF9EF] hover:border-[#10483D] active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
 
-        {/* Desktop (lg+): 4-Card Visible Seamless Infinite Scroll Workshop Carousel */}
-        <div
-          className="hidden lg:block workshop-marquee-viewport reveal-section relative mt-12 overflow-hidden py-5 -my-5"
-          aria-label="Workshops infinite scrolling showcase"
-        >
-          {/* Soft cream paper edge fades */}
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-12"
-            style={{
-              background:
-                'linear-gradient(90deg, #F8F1E6 0%, rgba(248,241,230,0) 100%)',
-            }}
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-12"
-            style={{
-              background:
-                'linear-gradient(270deg, #F8F1E6 0%, rgba(248,241,230,0) 100%)',
-            }}
-            aria-hidden="true"
-          />
+          {/* Right-Center Arrow Button with Blurred Backdrop */}
+          <button
+            type="button"
+            onClick={() => scrollByCard('next')}
+            disabled={!canScrollNext}
+            aria-label="Scroll to next workshop"
+            className="absolute right-2 sm:-right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#10483D]/25 bg-[#FFF9EF]/70 backdrop-blur-md text-[#10483D] shadow-[0_8px_22px_-4px_rgba(16,72,61,0.24)] transition-all hover:bg-[#10483D]/90 hover:text-[#FFF9EF] hover:border-[#10483D] active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10483D]"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
 
-          {/* Seamless 2x Track: 4 cards visible comfortably across desktop width */}
-          <div className="workshop-marquee-track py-2">
-            {[0, 1].map((copyIndex) => (
+          <div
+            ref={scrollContainerRef}
+            onScroll={updateScrollState}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUpOrLeave}
+            onPointerCancel={handlePointerUpOrLeave}
+            onPointerLeave={handlePointerUpOrLeave}
+            onDragStart={(e) => e.preventDefault()}
+            onClickCapture={handleClickCapture}
+            role="region"
+            aria-label="Workshops card carousel"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                scrollByCard('next');
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                scrollByCard('prev');
+              }
+            }}
+            className={`no-scrollbar flex items-stretch gap-3.5 sm:gap-5 lg:gap-6 overflow-x-auto py-5 -my-5 px-1 select-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] rounded-[6px] ${
+              isDragging ? 'snap-none' : 'snap-x snap-mandatory'
+            }`}
+          >
+            {WORKSHOPS.map((workshop, index) => (
               <div
-                key={copyIndex}
-                className="flex shrink-0 items-stretch gap-6 pr-6"
-                aria-hidden={copyIndex === 1}
+                key={workshop.id}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                className="w-[238px] min-[400px]:w-[254px] sm:w-[274px] lg:w-[282px] xl:w-[294px] shrink-0 snap-start"
               >
-                {WORKSHOPS.map((workshop) => (
-                  <div
-                    key={`${copyIndex}-${workshop.id}`}
-                    className="w-[276px] xl:w-[292px] shrink-0"
-                  >
-                    <WorkshopCard
-                      workshop={workshop}
-                      onSelect={onSelectWorkshop}
-                      tabIndex={copyIndex === 1 ? -1 : 0}
-                    />
-                  </div>
-                ))}
+                <WorkshopCard
+                  workshop={workshop}
+                  onSelect={onSelectWorkshop}
+                />
               </div>
             ))}
           </div>
         </div>
 
         {/* Closing Copy & Centred CTA Below Cards */}
-        <div className="mt-9 sm:mt-14 text-center">
+        <div className="mt-9 sm:mt-12 text-center">
           <p className="font-serif italic text-[20px] sm:text-[24px] leading-[1.3] text-[#10483D]">
             And so much more!
           </p>

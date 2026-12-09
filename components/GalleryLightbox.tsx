@@ -98,8 +98,8 @@ export default function GalleryLightbox({
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          <div className="polaroid-frame w-full max-w-[640px] rounded-[4px] p-3 sm:p-4 pb-6 sm:pb-7">
-            <div className="relative aspect-[5/4] w-full overflow-hidden rounded-[2px] bg-[#E7D8BE]">
+          <div className="polaroid-frame w-full max-w-[460px] rounded-[4px] p-3 sm:p-4 pb-6 sm:pb-7">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-[#E7D8BE]">
               <Image
                 src={current.src}
                 alt={current.alt}

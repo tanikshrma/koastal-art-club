@@ -123,53 +123,17 @@ export const HERO_BENEFITS = [
 
 export const WORKSHOPS: WorkshopItem[] = [
   {
-    id: 'foam-clay-crafts',
-    title: 'Foam Clay Crafts',
-    description:
-      'Explore colourful textures and create playful handmade pieces using foam clay.',
-    image: '/images/workshops/clay-art.webp',
-    imageAlt:
-      'Colourful handmade foam clay crafts and playful sculptural pieces on a coastal craft table',
-    whatYouWillCreate:
-      'Playful handmade foam clay creations shaped in bright colours and fun textures — lightweight, tactile, and ready to take home.',
-    materialsIncluded: [
-      'Colourful soft foam clay in assorted shades',
-      'Shaping, sculpting & detailing tools',
-      'Guided beginner-friendly support throughout the session',
-    ],
-    whoIsItFor:
-      'Beginners and anyone who loves hands-on crafting, playful textures, and colourful keepsakes.',
-  },
-  {
-    id: 'pipe-cleaner-flowers',
-    title: 'Pipe Cleaner Flowers',
-    description:
-      'Twist, shape and create charming handmade flowers with colourful pipe cleaners.',
-    image: '/images/workshops/pipe-cleaner-flowers.webp',
-    imageAlt:
-      'Handmade pastel and bright colourful pipe cleaner tulips and daisies on a sunlit wooden table',
-    whatYouWillCreate:
-      'Charming everlasting handmade blooms twisted and sculpted from soft colourful pipe cleaners.',
-    materialsIncluded: [
-      'Vibrant assortment of fuzzy craft pipe cleaners',
-      'Floral stems, tape & crafting tools',
-      'Step-by-step guidance for beginner-friendly flower shaping',
-    ],
-    whoIsItFor:
-      'Anyone looking for a joyful, easy-to-learn tactile craft and a colourful floral keepsake.',
-  },
-  {
     id: 'shell-painting',
     title: 'Shell Painting',
     description:
-      'Transform beautiful seashells into colourful coastal keepsakes.',
-    image: '/images/workshops/shell-painting.webp',
+      'Transform natural seashells into floral painted coasters and coastal keepsakes.',
+    image: '/images/Floral Shell Coasters on Sunlit Sand.png',
     imageAlt:
-      'Hand-painted coastal seashells featuring vibrant sunsets, palm trees, and hibiscus motifs',
+      'Four hand-painted floral scallop shell coasters arranged on sunlit golden beach sand',
     whatYouWillCreate:
-      'Colourful hand-painted coastal seashells inspired by the beach, perfect as keepsakes or decor.',
+      'Colourful hand-painted floral scallop shell coasters and coastal keepsakes crafted right by the sea.',
     materialsIncluded: [
-      'Cleaned natural coastal seashells',
+      'Cleaned natural coastal scallop seashells',
       'Acrylic paints, mixing palettes & detail brushes',
       'Friendly facilitation for first-time painters',
     ],
@@ -177,13 +141,103 @@ export const WORKSHOPS: WorkshopItem[] = [
       'Beach lovers, travellers, and beginners wanting to paint a genuine coastal keepsake by the sea.',
   },
   {
+    id: 'concrete-tray-figurine-painting',
+    title: 'Concrete Tray & Figurine Painting',
+    description:
+      'Add your personal artistic touch to decorative trays and coastal keepsakes.',
+    image: '/images/Hand-Painted Floral Portrait Trays.png',
+    imageAlt:
+      'Hands holding two brightly hand-painted floral portrait decorative trays from a Koastal Art Club workshop',
+    whatYouWillCreate:
+      'A hand-painted decorative portrait or floral trinket tray tailored to your personal palette and style.',
+    materialsIncluded: [
+      'Handcrafted decorative tray or figurine piece',
+      'Craft paints, palettes & fine brushwork supplies',
+      'Relaxed creative guidance from start to finish',
+    ],
+    whoIsItFor:
+      'Home decor enthusiasts and creative souls looking to paint a charming handmade keepsake.',
+  },
+  {
+    id: 'resin-shell-keepsakes',
+    title: 'Resin Shell Keepsakes',
+    description:
+      'Design glossy resin-poured seashells adorned with pearls, mini shells, and beads.',
+    image: '/images/Pink Resin Shell on a Variegated Leaf.png',
+    imageAlt:
+      'Pink resin-poured scallop shell keepsake decorated with mini seashells, pearls, and letter beads on a tropical leaf',
+    whatYouWillCreate:
+      'A glossy custom resin-poured scallop shell keepsake embellished with tiny shells, pearls, and letter beads.',
+    materialsIncluded: [
+      'Large natural scallop shell base & tinted resin',
+      'Mini shells, faux pearls & personalized letter beads',
+      'Step-by-step guided pouring and arrangement tips',
+    ],
+    whoIsItFor:
+      'Beginners and craft lovers who enjoy luminous textures, coastal details, and personalized keepsakes.',
+  },
+  {
+    id: 'coastal-bookmark-painting',
+    title: 'Coastal Bookmark Painting',
+    description:
+      'Paint vibrant ocean-inspired wooden bookmarks and personalize them with letter beads.',
+    image: '/images/Handmade Teal Sea Turtle Bookmarks.png',
+    imageAlt:
+      'Hands holding two teal hand-painted sea turtle wooden bookmarks finished with personalized alphabet beads',
+    whatYouWillCreate:
+      'Hand-painted ocean-themed wooden bookmarks featuring sea turtles, waves, and personalized beaded tassels.',
+    materialsIncluded: [
+      'Smooth wooden bookmark blanks & twine cords',
+      'Acrylic paints, detail brushes & alphabet beads',
+      'Easy templates and guided brushwork support',
+    ],
+    whoIsItFor:
+      'Book lovers, families, and first-time painters looking for a practical handmade coastal souvenir.',
+  },
+  {
+    id: 'beaded-shell-charms',
+    title: 'Beaded Shell & Hair Charms',
+    description:
+      'String colourful beads and natural cowrie shells into playful beach accessories.',
+    image: '/images/Colorful Shell and Bead Beach Tangle.png',
+    imageAlt:
+      'Hand holding vibrant pastel and bright beaded cowrie-shell hair clips and beach charms over golden sand and waves',
+    whatYouWillCreate:
+      'Playful handmade beaded cowrie-shell hair accessories, charms, and colourful beach strands ready to wear.',
+    materialsIncluded: [
+      'Assorted colourful glass & seed beads',
+      'Natural cowrie shells, star charms & hair clips',
+      'Guided knotting and pattern arrangement help',
+    ],
+    whoIsItFor:
+      'Anyone who loves vibrant wearable coastal crafts, relaxed beading, and sunny beach style.',
+  },
+  {
+    id: 'cowrie-shell-accessories',
+    title: 'Cowrie Shell Accessories',
+    description:
+      'Craft delicate beaded cowrie-shell clips and coastal keepsakes to wear by the sea.',
+    image: '/images/Sunset Shell with Colorful Beads.png',
+    imageAlt:
+      'Hand holding a white scallop shell cradling a purple beaded cowrie-shell hair accessory against a golden Goa ocean sunset',
+    whatYouWillCreate:
+      'A custom-beaded cowrie shell hair clip or bracelet in your favourite coastal colour palette.',
+    materialsIncluded: [
+      'Natural cowrie shells & hair clip clasps',
+      'Multi-tone beads in curated coastal palettes',
+      'Beginner-friendly step-by-step assembly guidance',
+    ],
+    whoIsItFor:
+      'Friends, solo travellers, and beginners wanting a quick, joyful coastal accessory made by hand.',
+  },
+  {
     id: 'canvas-painting',
     title: 'Canvas Painting',
     description:
       'Explore colours, brushstrokes and your imagination on canvas.',
-    image: '/images/workshops/canvas-painting.webp',
+    image: '/images/Canvas Painting Workshop.jpg',
     imageAlt:
-      'Coastal acrylic canvas paintings on mini wooden easels with brushes and palette by the Goa beach',
+      'Hands painting a coastal sunset and ocean wave scene on a stretched canvas with acrylics at a beachside workshop table in Goa',
     whatYouWillCreate:
       'Your own expressive hand-painted artwork on canvas inspired by coastal scenes, colours, and your imagination.',
     materialsIncluded: [
@@ -193,60 +247,6 @@ export const WORKSHOPS: WorkshopItem[] = [
     ],
     whoIsItFor:
       'First-time painters and art lovers wanting a relaxed beachside painting session.',
-  },
-  {
-    id: 'tote-bag-pouch-painting',
-    title: 'Tote Bag & Pouch Painting',
-    description:
-      'Personalize everyday accessories with your own creative designs.',
-    image: '/images/workshops/pouch-painting.webp',
-    imageAlt:
-      'Hand-painted canvas pouches and accessories decorated with vibrant tropical patterns',
-    whatYouWillCreate:
-      'A one-of-a-kind hand-painted tote bag or zipper pouch decorated with your own colours, florals, or coastal patterns.',
-    materialsIncluded: [
-      'Canvas tote bag or pouch ready for painting',
-      'Fabric paints, palettes & assorted brushes',
-      'Creative prompts and beginner-friendly layout tips',
-    ],
-    whoIsItFor:
-      'Anyone who enjoys wearable, practical art and personalising everyday essentials.',
-  },
-  {
-    id: 'fluid-art',
-    title: 'Fluid Art',
-    description:
-      'Experiment with flowing colours and create expressive abstract artwork.',
-    image: '/images/workshops/fluid-art.webp',
-    imageAlt:
-      'Expressive ocean-teal, coral, and golden fluid art acrylic pour painting in progress on an outdoor table',
-    whatYouWillCreate:
-      'A vibrant, flowing abstract artwork with marbled coastal swirls and organic colour movement.',
-    materialsIncluded: [
-      'Painting surface & prepared fluid acrylic colours',
-      'Pouring cups, stirrers & protective gloves',
-      'Guided introduction to expressive fluid art techniques',
-    ],
-    whoIsItFor:
-      'Anyone curious to experiment freely with colour flow — zero drawing or painting experience needed.',
-  },
-  {
-    id: 'concrete-tray-figurine-painting',
-    title: 'Concrete Tray & Figurine Painting',
-    description:
-      'Add your personal artistic touch to decorative trays and figurines.',
-    image: '/images/workshops/concrete-tray-painting.webp',
-    imageAlt:
-      'Hand-painted concrete trinket trays and coastal decorative figurines in warm terracotta, teal, and mustard hues',
-    whatYouWillCreate:
-      'A hand-painted decorative concrete tray or coastal figurine tailored to your personal palette and style.',
-    materialsIncluded: [
-      'Decorative concrete tray or figurine piece',
-      'Craft paints, palettes & fine brushwork supplies',
-      'Relaxed creative guidance from start to finish',
-    ],
-    whoIsItFor:
-      'Home decor enthusiasts and creative souls looking to paint a charming handmade keepsake.',
   },
 ];
 
@@ -292,37 +292,37 @@ export const WHY_KOASTAL_BENEFITS: WhyBenefit[] = [
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gal-1',
-    src: '/images/gallery/gallery-1.webp',
-    alt: 'Smiling workshop participants enjoying an outdoor beachside creative session in Goa',
-    caption: 'Joyful smiles and shared creative tables by the coast.',
+    src: '/images/Sunset Beachside Painting Picnic.png',
+    alt: 'Woman painting on a striped beachside picnic mat with art supplies and golden sunset waves behind in Goa',
+    caption: 'Golden hour beachside painting picnic right beside the shoreline.',
     rotationClass: '-rotate-[3.5deg]',
   },
   {
     id: 'gal-2',
-    src: '/images/gallery/gallery-2.webp',
-    alt: 'Hand-painted floral artworks drying on a rustic wooden workshop table',
-    caption: 'Colourful handmade creations fresh off the brush.',
+    src: '/images/Personalized Craft Table Display.png',
+    alt: 'Personalized workshop table display featuring custom name cards and hand-painted coastal surfboard keepsakes',
+    caption: 'Personalized workshop tables set with custom name cards and keepsakes.',
     rotationClass: 'rotate-[2.2deg]',
   },
   {
     id: 'gal-3',
-    src: '/images/gallery/gallery-3.webp',
-    alt: 'Participants laughing and painting seashells and crafts together outdoors under tropical palms',
-    caption: 'Afternoons spent painting, chatting, and soaking up the coastal breeze.',
+    src: '/images/Colorful Cowrie Shell Beach Tassels.png',
+    alt: 'Hand holding colourful beaded cowrie-shell beach tassels against sunlit ocean waves',
+    caption: 'Colourful beaded cowrie-shell tassels catching the ocean breeze.',
     rotationClass: '-rotate-[1.8deg]',
   },
   {
     id: 'gal-4',
-    src: '/images/gallery/gallery-4.webp',
-    alt: 'Colourful hand-painted seashells resting on golden Goa beach sand',
-    caption: 'Seashells transformed into colourful coastal keepsakes.',
+    src: '/images/Vibrant Hand-Painted Bookmark Trio.png',
+    alt: 'Hand holding a trio of vibrant hand-painted wooden bookmarks featuring lemons, an orca whale, and a palm sunset',
+    caption: 'Hand-painted coastal bookmarks fresh off the workshop table.',
     rotationClass: 'rotate-[3.2deg]',
   },
   {
     id: 'gal-5',
-    src: '/images/gallery/gallery-5.webp',
-    alt: 'Happy workshop participant holding up two brightly hand-painted coastal seashells',
-    caption: 'That proud feeling of holding something made by your own hands.',
+    src: '/images/Sunset Seashell Charm Craft.png',
+    alt: 'Hand holding a large scallop shell filled with handmade cowrie and seashell hair clips at beach sunset',
+    caption: 'Seashell charms and coastal treasures crafted by the sea at sunset.',
     rotationClass: '-rotate-[2.5deg]',
   },
 ];

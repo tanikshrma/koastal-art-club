@@ -118,7 +118,7 @@ export default function WorkshopModal({
             {/* Image & Beachside Schedule Info */}
             <div className="md:col-span-5">
               <div className="polaroid-card-sm rounded-[4px] p-2.5 pb-7">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E7D8BE]">
+                <div className="relative aspect-square w-full overflow-hidden bg-[#E7D8BE]">
                   <Image
                     src={workshop.image}
                     alt={workshop.imageAlt}
