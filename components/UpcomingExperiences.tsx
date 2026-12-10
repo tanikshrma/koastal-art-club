@@ -20,18 +20,18 @@ export default function UpcomingExperiences({
       className="relative overflow-hidden paper-texture py-6 sm:py-8 lg:py-10 scroll-mt-20"
     >
       <div className="relative mx-auto w-full min-h-[475px] sm:min-h-[505px] lg:min-h-[510px] xl:min-h-[540px] flex items-start lg:items-center overflow-hidden">
-        {/* Mobile & Tablet Full-Bleed Goa Coastline Panorama Showing Palm Headland & Golden Beach Below Brushstroke */}
+        {/* Mobile & Tablet Full-Bleed Sunlit Sand & Hand-Painted Shells Below Brushstroke */}
         <div className="lg:hidden absolute inset-x-0 bottom-0 top-10 sm:top-8 overflow-hidden pointer-events-none select-none">
           <Image
-            src="/images/experiences/beachside-creative-escape.jpg"
-            alt="Beachside creative workshop table on golden Goa sand with painted canvases, colorful scallop shells, brushes, palm trees, and ocean waves at sunset"
+            src="/images/hero/hero-1.jpg"
+            alt="Sunlit Goa beach sand with five hand-painted coastal scallop shells under palm shadows"
             fill
             quality={95}
             sizes="100vw"
             referrerPolicy="no-referrer"
-            className="object-cover object-[72%_bottom]"
+            className="object-cover object-[78%_bottom]"
           />
-          {/* Soft cream blend along top edge so sky eases naturally out of page background */}
+          {/* Soft cream blend along top edge so sand eases naturally out of page background */}
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-20"
             style={{
@@ -39,19 +39,29 @@ export default function UpcomingExperiences({
                 'linear-gradient(180deg, #F8F1E6 0%, rgba(248,241,230,0.68) 46%, rgba(248,241,230,0) 100%)',
             }}
           />
+          {/* Subtle bottom edge blend into paper background */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-7"
+            style={{
+              background:
+                'linear-gradient(to top, #F8F1E6 0%, rgba(248,241,230,0) 100%)',
+            }}
+          />
         </div>
 
-        {/* Desktop Right-Side Goa Coastline Panorama with Organic Wavy Cream Mask */}
+        {/* Desktop Right-Side Sunlit Beach & Hand-Painted Shells Panorama with Organic Wavy Cream Mask */}
         <div className="hidden lg:block absolute inset-y-3 right-0 w-[68%] overflow-hidden">
-          <Image
-            src="/images/experiences/beachside-creative-escape.jpg"
-            alt="Beachside creative workshop table on golden Goa sand with painted canvases, colorful scallop shells, brushes, palm trees, and ocean waves at sunset"
-            fill
-            quality={95}
-            sizes="(min-width: 1024px) 68vw, 100vw"
-            referrerPolicy="no-referrer"
-            className="object-cover object-center parallax-banner-img"
-          />
+          <div className="absolute -inset-y-[6%] inset-x-0 parallax-banner-img">
+            <Image
+              src="/images/hero/hero-1.jpg"
+              alt="Sunlit Goa beach sand with five hand-painted coastal scallop shells under palm shadows"
+              fill
+              quality={95}
+              sizes="(min-width: 1024px) 68vw, 100vw"
+              referrerPolicy="no-referrer"
+              className="object-cover object-right"
+            />
+          </div>
 
           {/* Subtle golden coastal sun warmth on upper-right bay */}
           <div
@@ -99,7 +109,7 @@ export default function UpcomingExperiences({
         </div>
 
         {/* Main Content Container */}
-        <div className="relative z-20 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-14 xl:px-[70px] pt-4 sm:pt-5 lg:pt-4 pb-20 sm:pb-24 lg:pb-4">
+        <div className="relative z-20 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-14 xl:px-[70px] pt-4 sm:pt-5 lg:pt-4 pb-36 sm:pb-44 lg:pb-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             {/* Left Copy Column With Perfectly Aligned Deep Teal Brushstroke Background */}
             <div className="lg:col-span-6 relative pt-14 pb-14 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-16">
