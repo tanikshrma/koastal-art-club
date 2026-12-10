@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { PARTNERS } from '@/data/koastal';
 import { MustardBrushUnderline } from './CoastalIcons';
 
@@ -35,7 +35,7 @@ export default function AboutSection({
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-14 xl:px-[70px]">
-        {/* Subtle Editorial Collaboration Band: Koastal Art Club × Yazu Goa × Marquis Beach Resort */}
+        {/* Subtle Editorial Collaboration Band: Koastal Art Club × Marquis Beach Resort */}
         <div className="reveal-section mb-14 sm:mb-20 lg:mb-24 pb-10 sm:pb-12 border-b border-[#D8C5A8]/70">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-7 lg:gap-10">
             <div className="lg:col-span-6 text-center lg:text-left">
@@ -45,56 +45,62 @@ export default function AboutSection({
               <h2 className="mt-2 font-serif text-[clamp(1.85rem,6.8vw,2.65rem)] sm:text-[clamp(2.2rem,3.4vw,3.05rem)] font-normal leading-[1.08] tracking-[-0.01em] text-[#10483D] text-balance">
                 Art, Community &amp;{' '}
                 <span className="relative inline-block pb-1.5">
-                  Beachside Experiences.
+                  Coastal Experiences.
                   <span className="pointer-events-none absolute -bottom-0.5 left-0 right-0">
                     <MustardBrushUnderline className="w-full h-2 sm:h-2.5" />
                   </span>
                 </span>
               </h2>
               <p className="mt-3.5 max-w-[540px] mx-auto lg:mx-0 text-[14px] sm:text-[15.5px] leading-[1.65] text-[#252525]/88">
-                Koastal Art Club brings creative workshops to the beach in
-                collaboration with Yazu Goa and Marquis Beach Resort. Discover a
+                Koastal Art Club brings creative art workshops to a beautiful
+                coastal setting in collaboration with Marquis Beach Resort.
+                Exclusively for Marquis Beach Resort guests, discover a
                 welcoming space to explore art, try something new and create
                 handmade memories.
               </p>
             </div>
 
-            {/* Official Partner Logo Lockup (Original Assets, Blended Cleanly on Cream Paper) */}
+            {/* Official Partner Logo Lockup (Koastal Art Club × Marquis Beach Resort) */}
             <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-center">
-              <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-                <div className="relative h-[88px] w-[88px] sm:h-[104px] sm:w-[104px] shrink-0">
-                  <Image
-                    src={PARTNERS.koastalLogo}
-                    alt="Koastal Art Club official logo"
-                    fill
-                    sizes="104px"
-                    referrerPolicy="no-referrer"
-                    className="object-contain"
-                  />
+              <div className="inline-flex flex-col items-center">
+                <div className="flex items-center justify-center gap-2 sm:gap-4 lg:gap-5">
+                  <div className="relative h-[112px] w-[112px] sm:h-[152px] sm:w-[152px] lg:h-[172px] lg:w-[172px] shrink-0 overflow-hidden">
+                    <Image
+                      src={PARTNERS.koastalLogo}
+                      alt="Koastal Art Club official logo"
+                      fill
+                      sizes="(min-width: 1024px) 260px, (min-width: 640px) 220px, 170px"
+                      quality={95}
+                      referrerPolicy="no-referrer"
+                      className="object-contain scale-[1.38]"
+                    />
+                  </div>
+
+                  {/* Clean Collaboration Cross Icon */}
+                  <span
+                    className="flex items-center justify-center shrink-0 text-[#BC6632] select-none"
+                    aria-hidden="true"
+                  >
+                    <X className="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8 stroke-[2.15]" />
+                  </span>
+
+                  <div className="relative h-[120px] w-[120px] sm:h-[162px] sm:w-[162px] lg:h-[184px] lg:w-[184px] shrink-0 overflow-hidden mix-blend-multiply">
+                    <Image
+                      src={PARTNERS.marquisLogo}
+                      alt="Marquis Beach Resort Goa official logo"
+                      fill
+                      sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px"
+                      quality={95}
+                      referrerPolicy="no-referrer"
+                      className="object-contain scale-[2.2]"
+                    />
+                  </div>
                 </div>
 
-                <span
-                  className="font-serif text-[26px] sm:text-[30px] text-[#BC6632]/90 select-none"
-                  aria-hidden="true"
-                >
-                  &times;
-                </span>
-
-                <div className="relative h-[80px] w-[190px] sm:h-[96px] sm:w-[232px] shrink-0 mix-blend-multiply">
-                  <Image
-                    src={PARTNERS.partnerLockupLogo}
-                    alt="Yazu Pan Asian Beach Club at Marquis Beach Resort Goa official logos"
-                    fill
-                    sizes="232px"
-                    referrerPolicy="no-referrer"
-                    className="object-contain"
-                  />
-                </div>
+                <p className="mt-3 text-[11px] sm:text-[12px] font-medium tracking-[0.14em] uppercase text-[#252525]/75 text-center">
+                  KOASTAL ART CLUB &middot; MARQUIS BEACH RESORT
+                </p>
               </div>
-
-              <p className="mt-3 text-[11px] sm:text-[12px] font-medium tracking-[0.14em] uppercase text-[#252525]/70 text-center lg:text-right">
-                Koastal Art Club &middot; Yazu Goa &middot; Marquis Beach Resort
-              </p>
             </div>
           </div>
         </div>
@@ -211,7 +217,7 @@ export default function AboutSection({
                   Discover the joy of creating something with your own hands.
                   From colourful seashells and canvas paintings to playful clay
                   crafts and handmade keepsakes, Koastal Art Club brings
-                  creative experiences to the beach.
+                  creative experiences to a coastal setting.
                 </p>
                 <p>
                   You don&apos;t need to be an artist. Our workshops are

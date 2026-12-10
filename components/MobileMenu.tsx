@@ -197,7 +197,7 @@ export default function MobileMenu({
                     className="h-3.5 w-3.5 text-[#286D65] shrink-0"
                     aria-hidden="true"
                   />
-                  <span>Yazu Goa, Marquis Beach Resort</span>
+                  <span>Marquis Beach Resort, Goa</span>
                 </p>
 
                 <div className="flex items-center justify-between gap-2 pt-0.5">

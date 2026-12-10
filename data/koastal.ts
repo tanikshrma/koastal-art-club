@@ -10,8 +10,9 @@ export interface WorkshopItem {
   id: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  imageObjectPosition?: string;
   whatYouWillCreate: string;
   materialsIncluded: string[];
   whoIsItFor: string;
@@ -23,6 +24,15 @@ export interface GalleryPhoto {
   alt: string;
   caption: string;
   rotationClass: string;
+  aspect: 'landscape' | 'portrait';
+  objectPositionClass?: string;
+  featured?: boolean;
+}
+
+export interface ReviewItem {
+  id: string;
+  participantName: string;
+  reviewText: string;
 }
 
 export interface WhyBenefit {
@@ -40,10 +50,11 @@ export interface FaqItem {
 
 export const BRAND = {
   name: 'Koastal Art Club',
-  tagline: 'Creative Workshops at the Beach.',
-  collaborationLine: 'In collaboration with Yazu Goa and Marquis Beach Resort.',
-  collaborationEyebrow: 'KOASTAL ART CLUB × YAZU GOA × MARQUIS BEACH RESORT',
-  location: 'Yazu Goa, Marquis Beach Resort · North Goa, India',
+  tagline: 'Art Workshops in a Coastal Setting.',
+  collaborationLine:
+    'In collaboration with Marquis Beach Resort. Exclusively for Marquis Beach Resort guests.',
+  collaborationEyebrow: 'KOASTAL ART CLUB × MARQUIS BEACH RESORT',
+  location: 'Marquis Beach Resort · North Goa, India',
   phoneRaw: '9956666296',
   phoneDisplay: '+91 9956666296',
   phoneE164: '+919956666296',
@@ -60,26 +71,26 @@ export const BRAND = {
 
 export const PARTNERS = {
   koastalLogo: '/images/Kostal-Logo.png',
-  partnerLockupLogo: '/images/Pan Asian and Marquis Beach Logos.png',
-  names: ['Koastal Art Club', 'Yazu Goa', 'Marquis Beach Resort'] as const,
+  marquisLogo: '/images/marquis-logo.png',
+  names: ['Koastal Art Club', 'Marquis Beach Resort'] as const,
 };
 
 export const WORKSHOP_SCHEDULE = {
   days: 'Every Wednesday & Saturday',
   time: '4 PM – 6 PM',
   summary: 'Every Wednesday & Saturday | 4 PM – 6 PM',
-  venue: 'Yazu Goa at Marquis Beach Resort',
+  venue: 'Marquis Beach Resort · Exclusively for Resort Guests',
   experience: 'Beginner-friendly',
   materials: 'All materials included',
 };
 
 export const WHATSAPP_MESSAGES = {
   general:
-    'Hi Koastal Art Club! I would like to enquire about your creative workshops at Yazu Goa, Marquis Beach Resort. Please share the available activities and booking details.',
+    'Hi Koastal Art Club! I would like to enquire about your creative art workshops at Marquis Beach Resort. Please share the available activities and booking details.',
   privateWorkshop:
     'Hi Koastal Art Club! I would like to enquire about organizing a private creative workshop. Please share the details.',
   forWorkshop: (workshopTitle: string) =>
-    `Hi Koastal Art Club! I would like to enquire about the ${workshopTitle} workshop at Yazu Goa, Marquis Beach Resort. Please share the available activities and booking details.`,
+    `Hi Koastal Art Club! I would like to enquire about the ${workshopTitle} workshop at Marquis Beach Resort. Please share the available activities and booking details.`,
 };
 
 export function buildWhatsAppUrl(message: string): string {
@@ -123,130 +134,187 @@ export const HERO_BENEFITS = [
 
 export const WORKSHOPS: WorkshopItem[] = [
   {
+    id: 'shell-decoupage',
+    title: 'Shell Decoupage',
+    description:
+      'Transform shells into beautiful floral trays which can be used as a jewellery dish.',
+    image: '/images/Floral Shell Coasters on Sunlit Sand.png',
+    imageAlt:
+      'Four floral decoupage scallop shell trays arranged on warm sunlit sand',
+    whatYouWillCreate:
+      'Transform shells into beautiful floral trays which can be used as a jewellery dish.',
+    materialsIncluded: [
+      'Cleaned natural coastal scallop shells',
+      'Botanical & floral decoupage papers and sealant',
+      'Metallic trim accents, brushes & friendly guidance',
+    ],
+    whoIsItFor:
+      'Marquis Beach Resort guests looking to create a floral coastal jewellery dish to take home.',
+  },
+  {
+    id: 'concrete-tray-painting',
+    title: 'Concrete Tray Painting',
+    description:
+      'Personalise your concrete tray with your art and use it for jewellery and other little essentials.',
+    image: '/images/Hand-Painted Floral Portrait Trays.webp',
+    imageAlt:
+      'Hands holding two brightly hand-painted floral and portrait decorative trays from a Koastal Art Club workshop',
+    imageObjectPosition: 'object-center',
+    whatYouWillCreate:
+      'Personalise your concrete tray with your art and use it for jewellery and other little essentials.',
+    materialsIncluded: [
+      'Handcrafted concrete tray',
+      'Acrylic paints, mixing palettes & detail brushes',
+      'Protective finish & guided creative support',
+    ],
+    whoIsItFor:
+      'Marquis Beach Resort guests who enjoy hands-on painting and want a functional trinket tray for everyday essentials.',
+  },
+  {
+    id: 'shell-candle-making',
+    title: 'Shell Candle Making',
+    description:
+      'Create a coastal-themed candle, explore different scents and personalise it with your favourite colour to decorate your space.',
+    image: '/images/Pink Resin Shell on a Variegated Leaf.webp',
+    imageAlt:
+      'Pink handmade scallop shell candle adorned with mini shells, pearls, and letter beads resting on a variegated tropical leaf',
+    imageObjectPosition: 'object-[50%_62%]',
+    whatYouWillCreate:
+      'Create a coastal-themed candle, explore different scents and personalise it with your favourite colour to decorate your space.',
+    materialsIncluded: [
+      'Natural shell vessel & cotton wicks',
+      'Candle wax & curated fragrance oils',
+      'Candle dyes & step-by-step pouring guidance',
+    ],
+    whoIsItFor:
+      'Guests who love soothing scents and want to make a coastal-themed decorative candle for their space.',
+  },
+  {
+    id: 'sea-texture-art',
+    title: 'Sea Texture Art',
+    description:
+      'Create ocean-inspired textured artwork and take home a beautiful decorative piece for your space.',
+    image: '/images/workshops/beach-artist-ocean-canvas.png',
+    imageAlt:
+      'Smiling artist seated outdoors displaying a hand-crafted ocean-inspired textured wave and seashell canvas artwork',
+    imageObjectPosition: 'object-top',
+    whatYouWillCreate:
+      'Create ocean-inspired textured artwork and take home a beautiful decorative piece for your space.',
+    materialsIncluded: [
+      'Art surface ready for textured application',
+      'Modelling paste, palette knives & coastal pigments',
+      'Guided sculpting and blending techniques',
+    ],
+    whoIsItFor:
+      'Marquis Beach Resort guests drawn to sculptural ocean waves and tactile coastal decor.',
+  },
+  {
+    id: 'canvas-painting',
+    title: 'Canvas Painting',
+    description:
+      'Explore colours, brushstrokes and your imagination on canvas to create a personalised artwork for your home.',
+    image: '/images/Sunset Beachside Painting Picnic.webp',
+    imageAlt:
+      'Participant painting on a striped coastal mat surrounded by acrylic colours and brushes at sunset by the Goa shoreline',
+    imageObjectPosition: 'object-[50%_62%]',
+    whatYouWillCreate:
+      'Explore colours, brushstrokes and your imagination on canvas to create a personalised artwork for your home.',
+    materialsIncluded: [
+      'Ready-to-paint canvas & tabletop easel',
+      'Full set of acrylic paints, palettes & brushes',
+      'Relaxed guidance on colour blending and brushstrokes',
+    ],
+    whoIsItFor:
+      'First-time painters and art lovers wanting an unhurried, guided painting session in a coastal setting.',
+  },
+  {
     id: 'shell-painting',
     title: 'Shell Painting',
     description:
-      'Transform natural seashells into floral painted coasters and coastal keepsakes.',
-    image: '/images/Floral Shell Coasters on Sunlit Sand.png',
+      'Paint natural seashells with colourful designs and create unique coastal keepsakes to take home.',
+    image: '/images/Cozy Shell Painting Workshop.png',
     imageAlt:
-      'Four hand-painted floral scallop shell coasters arranged on sunlit golden beach sand',
+      'Participants gathered around a wooden workshop table painting natural seashells with bright coastal colours',
     whatYouWillCreate:
-      'Colourful hand-painted floral scallop shell coasters and coastal keepsakes crafted right by the sea.',
+      'Paint natural seashells with colourful designs and create unique coastal keepsakes to take home.',
     materialsIncluded: [
-      'Cleaned natural coastal scallop seashells',
-      'Acrylic paints, mixing palettes & detail brushes',
-      'Friendly facilitation for first-time painters',
+      'Cleaned natural coastal seashells',
+      'Acrylic paints, paint markers & detail brushes',
+      'Protective seal & beginner-friendly support',
     ],
     whoIsItFor:
-      'Beach lovers, travellers, and beginners wanting to paint a genuine coastal keepsake by the sea.',
+      'Beginners and guests of all ages wanting to paint a bright, personal Goa keepsake.',
   },
   {
-    id: 'concrete-tray-figurine-painting',
-    title: 'Concrete Tray & Figurine Painting',
+    id: 'bookmark-painting',
+    title: 'Bookmark Painting',
     description:
-      'Add your personal artistic touch to decorative trays and coastal keepsakes.',
-    image: '/images/Hand-Painted Floral Portrait Trays.png',
-    imageAlt:
-      'Hands holding two brightly hand-painted floral portrait decorative trays from a Koastal Art Club workshop',
-    whatYouWillCreate:
-      'A hand-painted decorative portrait or floral trinket tray tailored to your personal palette and style.',
-    materialsIncluded: [
-      'Handcrafted decorative tray or figurine piece',
-      'Craft paints, palettes & fine brushwork supplies',
-      'Relaxed creative guidance from start to finish',
-    ],
-    whoIsItFor:
-      'Home decor enthusiasts and creative souls looking to paint a charming handmade keepsake.',
-  },
-  {
-    id: 'resin-shell-keepsakes',
-    title: 'Resin Shell Keepsakes',
-    description:
-      'Design glossy resin-poured seashells adorned with pearls, mini shells, and beads.',
-    image: '/images/Pink Resin Shell on a Variegated Leaf.png',
-    imageAlt:
-      'Pink resin-poured scallop shell keepsake decorated with mini seashells, pearls, and letter beads on a tropical leaf',
-    whatYouWillCreate:
-      'A glossy custom resin-poured scallop shell keepsake embellished with tiny shells, pearls, and letter beads.',
-    materialsIncluded: [
-      'Large natural scallop shell base & tinted resin',
-      'Mini shells, faux pearls & personalized letter beads',
-      'Step-by-step guided pouring and arrangement tips',
-    ],
-    whoIsItFor:
-      'Beginners and craft lovers who enjoy luminous textures, coastal details, and personalized keepsakes.',
-  },
-  {
-    id: 'coastal-bookmark-painting',
-    title: 'Coastal Bookmark Painting',
-    description:
-      'Paint vibrant ocean-inspired wooden bookmarks and personalize them with letter beads.',
+      'Paint and personalise your own bookmark with creative designs to use with your favourite books.',
     image: '/images/Handmade Teal Sea Turtle Bookmarks.png',
     imageAlt:
-      'Hands holding two teal hand-painted sea turtle wooden bookmarks finished with personalized alphabet beads',
+      'Hands holding two hand-painted teal sea turtle wooden bookmarks finished with personalized alphabet beads',
     whatYouWillCreate:
-      'Hand-painted ocean-themed wooden bookmarks featuring sea turtles, waves, and personalized beaded tassels.',
+      'Paint and personalise your own bookmark with creative designs to use with your favourite books.',
     materialsIncluded: [
       'Smooth wooden bookmark blanks & twine cords',
       'Acrylic paints, detail brushes & alphabet beads',
       'Easy templates and guided brushwork support',
     ],
     whoIsItFor:
-      'Book lovers, families, and first-time painters looking for a practical handmade coastal souvenir.',
+      'Book lovers, families, and first-time painters looking for a practical handmade souvenir.',
   },
   {
-    id: 'beaded-shell-charms',
-    title: 'Beaded Shell & Hair Charms',
+    id: 'pouch-painting',
+    title: 'Pouch Painting',
     description:
-      'String colourful beads and natural cowrie shells into playful beach accessories.',
-    image: '/images/Colorful Shell and Bead Beach Tangle.png',
+      'Personalise a pouch with your own artistic designs and use it to carry your everyday essentials.',
+    image: '/images/workshops/img_5333.webp',
     imageAlt:
-      'Hand holding vibrant pastel and bright beaded cowrie-shell hair clips and beach charms over golden sand and waves',
+      'Hand-painted canvas zip pouch featuring custom lettering, a golden sun, and blue coastal waves beside painted scallop shells',
+    imageObjectPosition: 'object-[64%_center]',
     whatYouWillCreate:
-      'Playful handmade beaded cowrie-shell hair accessories, charms, and colourful beach strands ready to wear.',
+      'Personalise a pouch with your own artistic designs and use it to carry your everyday essentials.',
     materialsIncluded: [
-      'Assorted colourful glass & seed beads',
-      'Natural cowrie shells, star charms & hair clips',
-      'Guided knotting and pattern arrangement help',
+      'Blank fabric zip pouch',
+      'Fabric paints, palettes & detail brushes',
+      'Motif inspiration and friendly guidance',
     ],
     whoIsItFor:
-      'Anyone who loves vibrant wearable coastal crafts, relaxed beading, and sunny beach style.',
+      'Guests who love functional, custom-painted accessories for travel and daily essentials.',
   },
   {
-    id: 'cowrie-shell-accessories',
-    title: 'Cowrie Shell Accessories',
+    id: 'pipe-cleaner-flower-making',
+    title: 'Pipe Cleaner Flower Making',
     description:
-      'Craft delicate beaded cowrie-shell clips and coastal keepsakes to wear by the sea.',
-    image: '/images/Sunset Shell with Colorful Beads.png',
-    imageAlt:
-      'Hand holding a white scallop shell cradling a purple beaded cowrie-shell hair accessory against a golden Goa ocean sunset',
+      'Create colourful handcrafted flowers using pipe cleaners to decorate your space or gift to someone special.',
     whatYouWillCreate:
-      'A custom-beaded cowrie shell hair clip or bracelet in your favourite coastal colour palette.',
+      'Create colourful handcrafted flowers using pipe cleaners to decorate your space or gift to someone special.',
     materialsIncluded: [
-      'Natural cowrie shells & hair clip clasps',
-      'Multi-tone beads in curated coastal palettes',
-      'Beginner-friendly step-by-step assembly guidance',
+      'Assorted colourful pipe cleaners & floral stems',
+      'Floral tape & assembly supplies',
+      'Step-by-step flower crafting guidance',
     ],
     whoIsItFor:
-      'Friends, solo travellers, and beginners wanting a quick, joyful coastal accessory made by hand.',
+      'Creatives of all ages who enjoy playful, tactile crafting without paints.',
   },
   {
-    id: 'canvas-painting',
-    title: 'Canvas Painting',
+    id: 'coaster-painting',
+    title: 'Coaster Painting',
     description:
-      'Explore colours, brushstrokes and your imagination on canvas.',
-    image: '/images/Canvas Painting Workshop.jpg',
+      'Paint and personalise your own coasters to add a creative touch to your coffee table.',
+    image: '/images/Floral Shell Coasters on Sunlit Sand.webp',
     imageAlt:
-      'Hands painting a coastal sunset and ocean wave scene on a stretched canvas with acrylics at a beachside workshop table in Goa',
+      'Four hand-crafted botanical floral shell coasters arranged together on warm sunlit golden sand',
+    imageObjectPosition: 'object-center',
     whatYouWillCreate:
-      'Your own expressive hand-painted artwork on canvas inspired by coastal scenes, colours, and your imagination.',
+      'Paint and personalise your own coasters to add a creative touch to your coffee table.',
     materialsIncluded: [
-      'Ready-to-paint canvas & tabletop easel',
-      'Full set of acrylic paints, palettes & brushes',
-      'Gentle guidance on colour blending and brushstrokes',
+      'Coaster blanks ready for painting',
+      'Acrylic paints, palettes & fine brushes',
+      'Protective seal & relaxed guidance',
     ],
     whoIsItFor:
-      'First-time painters and art lovers wanting a relaxed beachside painting session.',
+      'Guests wanting a playful, functional set of hand-painted coasters for home.',
   },
 ];
 
@@ -264,10 +332,10 @@ export const WHY_KOASTAL_BENEFITS: WhyBenefit[] = [
     description: 'Everything needed for your creative activity is provided.',
   },
   {
-    id: 'beachside',
+    id: 'coastal-setting',
     icon: 'palm',
-    title: 'Beachside Experiences',
-    description: 'Enjoy art in a coastal setting.',
+    title: 'Coastal Setting',
+    description: 'Enjoy art workshops in a welcoming coastal setting.',
   },
   {
     id: 'creative-variety',
@@ -291,41 +359,79 @@ export const WHY_KOASTAL_BENEFITS: WhyBenefit[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'gal-1',
-    src: '/images/Sunset Beachside Painting Picnic.png',
-    alt: 'Woman painting on a striped beachside picnic mat with art supplies and golden sunset waves behind in Goa',
-    caption: 'Golden hour beachside painting picnic right beside the shoreline.',
-    rotationClass: '-rotate-[3.5deg]',
+    id: 'gal-4902',
+    src: '/images/gallery/IMG_4902.webp',
+    alt: 'Workshop participants smiling together at the art table while displaying their hand-painted coastal shells',
+    caption: 'Happy workshop participants sharing their completed shell artwork.',
+    rotationClass: '-rotate-[2deg]',
+    aspect: 'landscape',
+    featured: true,
   },
   {
-    id: 'gal-2',
-    src: '/images/Personalized Craft Table Display.png',
-    alt: 'Personalized workshop table display featuring custom name cards and hand-painted coastal surfboard keepsakes',
-    caption: 'Personalized workshop tables set with custom name cards and keepsakes.',
-    rotationClass: 'rotate-[2.2deg]',
+    id: 'gal-4906',
+    src: '/images/gallery/IMG_4906.webp',
+    alt: 'Group of Koastal Art Club workshop participants standing side by side proudly holding their painted shell keepsakes',
+    caption: 'A joyful group portrait presenting their handmade Goa souvenirs.',
+    rotationClass: 'rotate-[2deg]',
+    aspect: 'landscape',
+    featured: true,
   },
   {
-    id: 'gal-3',
-    src: '/images/Colorful Cowrie Shell Beach Tassels.png',
-    alt: 'Hand holding colourful beaded cowrie-shell beach tassels against sunlit ocean waves',
-    caption: 'Colourful beaded cowrie-shell tassels catching the ocean breeze.',
-    rotationClass: '-rotate-[1.8deg]',
-  },
-  {
-    id: 'gal-4',
-    src: '/images/Vibrant Hand-Painted Bookmark Trio.png',
-    alt: 'Hand holding a trio of vibrant hand-painted wooden bookmarks featuring lemons, an orca whale, and a palm sunset',
-    caption: 'Hand-painted coastal bookmarks fresh off the workshop table.',
-    rotationClass: 'rotate-[3.2deg]',
-  },
-  {
-    id: 'gal-5',
-    src: '/images/Sunset Seashell Charm Craft.png',
-    alt: 'Hand holding a large scallop shell filled with handmade cowrie and seashell hair clips at beach sunset',
-    caption: 'Seashell charms and coastal treasures crafted by the sea at sunset.',
+    id: 'gal-4368',
+    src: '/images/gallery/IMG_4368.webp',
+    alt: 'Three smiling participants holding up their painted blue whale and scalloped coastal shell artworks outdoors',
+    caption: 'Bright smiles with freshly painted whale and scallop shell pieces.',
     rotationClass: '-rotate-[2.5deg]',
+    aspect: 'landscape',
+  },
+  {
+    id: 'gal-1355',
+    src: '/images/gallery/IMG_1355.webp',
+    alt: 'Two workshop participants smiling while presenting their hand-painted turquoise sea turtle wooden bookmarks',
+    caption: 'Custom sea turtle bookmarks crafted with beaded details.',
+    rotationClass: 'rotate-[1.8deg]',
+    aspect: 'landscape',
+  },
+  {
+    id: 'gal-4329',
+    src: '/images/gallery/IMG_4329.webp',
+    alt: 'Two women smiling outdoors in lush greenery while holding their floral and ocean-painted scallop shells',
+    caption: 'Floral and ocean designs finished with pride during the session.',
+    rotationClass: '-rotate-[1.8deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-top',
+  },
+  {
+    id: 'gal-4342',
+    src: '/images/gallery/IMG_4342.webp',
+    alt: 'Two participants outdoors displaying their painted blue whale and golden ray scallop shell trays',
+    caption: 'Handmade coastal keepsakes ready to take home.',
+    rotationClass: 'rotate-[2.6deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-top',
+  },
+  {
+    id: 'gal-1347',
+    src: '/images/gallery/IMG_1347.webp',
+    alt: 'Smiling participant presenting her hand-painted teal sea turtle wooden bookmark at an outdoor workshop table',
+    caption: 'Quiet creative focus turning into a keepsake bookmark.',
+    rotationClass: '-rotate-[2.2deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-top',
+  },
+  {
+    id: 'gal-4512',
+    src: '/images/gallery/IMG_4512.jpg',
+    alt: 'Participant smiling outdoors while holding his hand-painted pink shell dish adorned with pearl details',
+    caption: 'Every handmade piece carries a personal touch.',
+    rotationClass: 'rotate-[2deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_58%]',
   },
 ];
+
+// Keep empty until the client provides genuine participant names and reviews.
+export const REVIEWS: ReviewItem[] = [];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
@@ -346,7 +452,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-where',
     question: 'Where are the workshops held?',
-    answer: 'At Yazu Goa, Marquis Beach Resort.',
+    answer:
+      'At Marquis Beach Resort — exclusively for Marquis Beach Resort guests.',
   },
   {
     id: 'faq-private',

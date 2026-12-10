@@ -79,7 +79,7 @@ export default function WorkshopModal({
         data-lenis-prevent
         className="relative z-10 flex max-h-[90vh] w-full max-w-[840px] flex-col overflow-hidden rounded-[4px] paper-texture border border-[#D8C5A8] shadow-2xl"
       >
-        {/* Top Bar with All 7 Workshop Switcher Tabs */}
+        {/* Top Bar with All 10 Workshop Switcher Tabs */}
         <div className="flex items-center justify-between gap-4 border-b border-[#D8C5A8]/70 bg-[#F2E7D5]/80 px-5 sm:px-7 py-4">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-2">
             {WORKSHOPS.map((item) => {
@@ -115,18 +115,32 @@ export default function WorkshopModal({
         {/* Scrollable Content */}
         <div className="overflow-y-auto p-5 sm:p-7">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
-            {/* Image & Beachside Schedule Info */}
+            {/* Image & Schedule Info */}
             <div className="md:col-span-5">
               <div className="polaroid-card-sm rounded-[4px] p-2.5 pb-7">
                 <div className="relative aspect-square w-full overflow-hidden bg-[#E7D8BE]">
-                  <Image
-                    src={workshop.image}
-                    alt={workshop.imageAlt}
-                    fill
-                    sizes="(min-width: 768px) 320px, 90vw"
-                    referrerPolicy="no-referrer"
-                    className="object-cover"
-                  />
+                  {workshop.image ? (
+                    <Image
+                      src={workshop.image}
+                      alt={workshop.imageAlt || workshop.title}
+                      fill
+                      sizes="(min-width: 768px) 320px, 90vw"
+                      referrerPolicy="no-referrer"
+                      className={`object-cover ${workshop.imageObjectPosition ?? 'object-center'}`}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center border border-[#D8C5A8]/65 bg-[#F2E7D5]/80 p-5 text-center">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#BC6632]/35 bg-[#FFF9EF]/80 text-[#BC6632]">
+                        <Palette className="h-5.5 w-5.5 stroke-[1.6]" aria-hidden="true" />
+                      </span>
+                      <span className="mt-3 font-serif italic text-[19px] leading-[1.2] text-[#10483D]">
+                        {workshop.title}
+                      </span>
+                      <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#252525]/55">
+                        Workshop Photo Coming Soon
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -32,7 +32,7 @@ interface FormErrors {
 }
 
 const TOPIC_OPTIONS = [
-  'Upcoming Beachside Workshops',
+  'Upcoming Coastal Workshops',
   ...WORKSHOPS.map((w) => w.title),
   'Private Creative Workshop',
   'General Enquiry',
@@ -48,7 +48,7 @@ export default function EnquiryModal({
   const [topic, setTopic] = useState(
     TOPIC_OPTIONS.includes(initialTopic)
       ? initialTopic
-      : 'Upcoming Beachside Workshops'
+      : 'Upcoming Coastal Workshops'
   );
   const [topicOpen, setTopicOpen] = useState(false);
   const [groupSize, setGroupSize] = useState('');
@@ -179,7 +179,7 @@ export default function EnquiryModal({
         <div className="flex items-start justify-between gap-4 border-b border-[#D8C5A8]/70 bg-[#F2E7D5]/85 px-6 py-5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#BC6632]">
-              YAZU GOA &middot; MARQUIS BEACH RESORT
+              KOASTAL ART CLUB &middot; MARQUIS BEACH RESORT
             </p>
             <h2
               id="enquiry-modal-title"

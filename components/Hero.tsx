@@ -95,17 +95,12 @@ export default function Hero({
         <div className="mx-auto w-full max-w-[540px] min-h-[calc(100svh-114px)] sm:min-h-[calc(100svh-142px)] lg:min-h-0 flex flex-col justify-between lg:block text-center lg:mx-0 lg:w-[54%] xl:w-[50%] lg:max-w-[650px] lg:text-left">
           {/* Top Hero Copy Group */}
           <div>
-            {/* Collaboration Eyebrow — Same Style as CREATIVITY MEETS THE COAST */}
+            {/* Collaboration Eyebrow */}
             <p className="hero-stagger text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#BC6632] leading-[1.5]">
               <span className="inline-block">KOASTAL ART CLUB</span>
               <span className="mx-1.5 sm:mx-2 text-[#10483D]" aria-hidden="true">
                 &times;
               </span>
-              <span className="inline-block">YAZU GOA</span>
-              <span className="mx-1.5 sm:mx-2 text-[#10483D]" aria-hidden="true">
-                &times;
-              </span>
-              <br className="lg:hidden" />
               <span className="inline-block">MARQUIS BEACH RESORT</span>
             </p>
 
@@ -122,20 +117,23 @@ export default function Hero({
               </span>
             </h1>
 
-            {/* Supporting Headline in Warm Coastal Terracotta (Single Clean Line Like Desktop) */}
-            <p className="hero-stagger mt-2.5 sm:mt-4 font-serif text-[clamp(1.25rem,5.5vw,2rem)] sm:text-[clamp(1.8rem,3.4vw,2.35rem)] lg:text-[clamp(1.8rem,2.6vw,2.35rem)] font-normal leading-[1.15] tracking-[-0.01em] text-[#BC6632] whitespace-nowrap">
-              Creative Workshops at the Beach!
+            {/* Supporting Headline in Warm Coastal Terracotta */}
+            <p className="hero-stagger mt-2.5 sm:mt-4 font-serif text-[clamp(1.2rem,5vw,1.95rem)] sm:text-[clamp(1.75rem,3.3vw,2.3rem)] lg:text-[clamp(1.75rem,2.5vw,2.3rem)] font-normal leading-[1.15] tracking-[-0.01em] text-[#BC6632] sm:whitespace-nowrap">
+              Art Workshops in a Coastal Setting
             </p>
 
-            {/* Body Subcopy */}
-            <p className="hero-stagger mx-auto lg:mx-0 mt-2 sm:mt-3 max-w-[460px] text-[14.5px] sm:text-[17px] leading-[1.6] sm:leading-[1.65] text-[#252525]/90">
-              Bring your imagination. We&apos;ll bring the fun!
+            {/* Body Subcopy & Exclusivity Notice */}
+            <p className="hero-stagger mx-auto lg:mx-0 mt-2 sm:mt-3 max-w-[490px] text-[14px] sm:text-[17px] leading-[1.55] sm:leading-[1.65] text-[#252525]/90">
+              Create your own Goa souvenir. Take a piece of sea home.
+            </p>
+            <p className="hero-stagger mx-auto lg:mx-0 mt-1 sm:mt-1.5 max-w-[480px] text-[12.5px] sm:text-[14.5px] font-medium leading-[1.45] text-[#10483D]">
+              Exclusively for Marquis Beach Resort guests.
             </p>
           </div>
 
           {/* Open Middle Window Keeping Mobile Artist Face & Palette Unobstructed */}
           <div
-            className="h-[58vw] min-h-[215px] sm:h-[42vw] sm:min-h-[250px] lg:hidden shrink-0"
+            className="h-[52vw] min-h-[195px] sm:h-[40vw] sm:min-h-[235px] lg:hidden shrink-0"
             aria-hidden="true"
           />
 

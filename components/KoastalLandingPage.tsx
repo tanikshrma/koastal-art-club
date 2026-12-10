@@ -20,6 +20,7 @@ import UpcomingExperiences from './UpcomingExperiences';
 import WhyKoastal from './WhyKoastal';
 import PrivateExperiences from './PrivateExperiences';
 import GallerySection from './GallerySection';
+import ReviewsSection from './ReviewsSection';
 import CommunitySection from './CommunitySection';
 import InstagramSection from './InstagramSection';
 import FaqAccordion from './FaqAccordion';
@@ -44,7 +45,7 @@ export default function KoastalLandingPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryTopic, setEnquiryTopic] = useState(
-    'Upcoming Beachside Workshops'
+    'Upcoming Coastal Workshops'
   );
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [showMobileCta, setShowMobileCta] = useState(false);
@@ -112,7 +113,7 @@ export default function KoastalLandingPage() {
     scrollToSection('home');
   }, [scrollToSection]);
 
-  const openEnquiry = (topic = 'Upcoming Beachside Workshops') => {
+  const openEnquiry = (topic = 'Upcoming Coastal Workshops') => {
     setSelectedWorkshop(null);
     setEnquiryTopic(topic);
     setEnquiryOpen(true);
@@ -383,7 +384,7 @@ export default function KoastalLandingPage() {
       </a>
 
       <Header
-        onBookWorkshop={() => openEnquiry('Upcoming Beachside Workshops')}
+        onBookWorkshop={() => openEnquiry('Upcoming Coastal Workshops')}
         onNavigateSection={scrollToSection}
         onMobileMenuChange={setMobileMenuOpen}
       />
@@ -391,7 +392,7 @@ export default function KoastalLandingPage() {
       <main id="main-content" className="flex-1">
         {/* 1. Hero Section */}
         <Hero
-          onBookSpot={() => openEnquiry('Upcoming Beachside Workshops')}
+          onBookSpot={() => openEnquiry('Upcoming Coastal Workshops')}
           onExploreWorkshops={() => scrollToSection('workshops')}
         />
 
@@ -400,15 +401,15 @@ export default function KoastalLandingPage() {
           onDiscoverWorkshops={() => scrollToSection('workshops')}
         />
 
-        {/* 3. Workshops Section (7 Beachside Activities) */}
+        {/* 3. Workshops Section (10 Workshop Activities) */}
         <WorkshopSection
           onSelectWorkshop={(workshop) => setSelectedWorkshop(workshop)}
-          onBookSpot={() => openEnquiry('Upcoming Beachside Workshops')}
+          onBookSpot={() => openEnquiry('Upcoming Coastal Workshops')}
         />
 
-        {/* 4. Beachside Schedule & Venue Coastal Banner */}
+        {/* 4. Schedule & Venue Coastal Banner */}
         <UpcomingExperiences
-          onBookSpot={() => openEnquiry('Upcoming Beachside Workshops')}
+          onBookSpot={() => openEnquiry('Upcoming Coastal Workshops')}
         />
 
         {/* 5. Why Koastal Art Club (6 Benefits) */}
@@ -422,7 +423,10 @@ export default function KoastalLandingPage() {
         {/* 7. Gallery Section */}
         <GallerySection onOpenLightbox={(index) => setLightboxIndex(index)} />
 
-        {/* 8 & 9. Community, Instagram & Workshop FAQs */}
+        {/* 8. Participant Reviews Section (Hidden Until Genuine Reviews Are Added) */}
+        <ReviewsSection />
+
+        {/* 9 & 10. Community, Instagram & Workshop FAQs */}
         <section
           id="contact"
           aria-label="Contact, Community, Instagram, and Frequently Asked Questions"
@@ -442,8 +446,8 @@ export default function KoastalLandingPage() {
           </div>
         </section>
 
-        {/* 10. Final CTA Ocean Waves Banner */}
-        <FinalCTA onBookSpot={() => openEnquiry('Upcoming Beachside Workshops')} />
+        {/* 11. Final CTA Ocean Waves Banner */}
+        <FinalCTA onBookSpot={() => openEnquiry('Upcoming Coastal Workshops')} />
       </main>
 
       {/* 11. Footer */}

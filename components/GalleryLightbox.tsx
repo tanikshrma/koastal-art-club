@@ -98,15 +98,27 @@ export default function GalleryLightbox({
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          <div className="polaroid-frame w-full max-w-[460px] rounded-[4px] p-3 sm:p-4 pb-6 sm:pb-7">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-[#E7D8BE]">
+          <div
+            className={`polaroid-frame w-full rounded-[4px] p-3 sm:p-4 pb-6 sm:pb-7 ${
+              current.aspect === 'landscape'
+                ? 'max-w-[580px]'
+                : 'max-w-[420px]'
+            }`}
+          >
+            <div
+              className={`relative w-full overflow-hidden rounded-[2px] bg-[#E7D8BE] ${
+                current.aspect === 'landscape'
+                  ? 'aspect-[4/3]'
+                  : 'aspect-[3/4]'
+              }`}
+            >
               <Image
                 src={current.src}
                 alt={current.alt}
                 fill
                 sizes="(min-width: 768px) 640px, 90vw"
                 referrerPolicy="no-referrer"
-                className="object-cover"
+                className={`object-cover ${current.objectPositionClass ?? 'object-center'}`}
               />
             </div>
             <p className="mt-4 text-center font-serif italic text-[19px] sm:text-[21px] text-[#10483D]">

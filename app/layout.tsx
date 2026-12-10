@@ -29,19 +29,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Koastal Art Club | Creative Beachside Workshops in Goa',
+    default: 'Koastal Art Club | Art Workshops in a Coastal Setting',
     template: '%s | Koastal Art Club',
   },
   description:
-    'Explore beginner-friendly art and craft workshops with Koastal Art Club at Yazu Goa, Marquis Beach Resort. Join us every Wednesday and Saturday, 4 PM to 6 PM. All materials included.',
+    'Explore beginner-friendly art workshops with Koastal Art Club at Marquis Beach Resort, exclusively for resort guests. Join us every Wednesday and Saturday, 4 PM to 6 PM. All materials included.',
   keywords: [
     'Koastal Art Club',
-    'Yazu Goa workshops',
     'Marquis Beach Resort Goa art workshops',
-    'beachside art workshops Goa',
+    'coastal art workshops Goa',
+    'shell decoupage Goa',
     'shell painting Goa',
-    'foam clay crafts Goa',
-    'fluid art workshop Goa',
+    'concrete tray painting Goa',
     'canvas painting Goa',
     'private art workshops Goa',
   ],
@@ -49,9 +48,9 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Koastal Art Club | Creative Beachside Workshops in Goa',
+    title: 'Koastal Art Club | Art Workshops in a Coastal Setting',
     description:
-      'Beginner-friendly beachside art and craft workshops in collaboration with Yazu Goa & Marquis Beach Resort. Every Wednesday & Saturday, 4 PM – 6 PM. All materials included.',
+      'Beginner-friendly coastal art workshops in collaboration with Marquis Beach Resort, exclusively for resort guests. Every Wednesday & Saturday, 4 PM – 6 PM. All materials included.',
     url: siteUrl,
     type: 'website',
     siteName: 'Koastal Art Club',
@@ -61,15 +60,15 @@ export const metadata: Metadata = {
         url: '/images/hero/hero-seashells.webp',
         width: 1200,
         height: 800,
-        alt: 'Hand-painted coastal seashells and creative beachside art workshops by Koastal Art Club at Yazu Goa, Marquis Beach Resort',
+        alt: 'Hand-painted coastal seashells and creative art workshops by Koastal Art Club at Marquis Beach Resort',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Koastal Art Club | Creative Beachside Workshops in Goa',
+    title: 'Koastal Art Club | Art Workshops in a Coastal Setting',
     description:
-      'Creative workshops at the beach with Koastal Art Club × Yazu Goa × Marquis Beach Resort. Every Wednesday & Saturday, 4 PM – 6 PM. Beginner-friendly & all materials included.',
+      'Art workshops in a coastal setting with Koastal Art Club × Marquis Beach Resort, exclusively for resort guests. Every Wednesday & Saturday, 4 PM – 6 PM.',
     images: ['/images/hero/hero-seashells.webp'],
   },
   robots: {
@@ -89,10 +88,10 @@ const structuredData = {
   url: siteUrl,
   telephone: BRAND.phoneE164,
   description:
-    'Beginner-friendly creative beachside art and craft workshops in collaboration with Yazu Goa and Marquis Beach Resort. Every Wednesday and Saturday, 4 PM to 6 PM. All materials included.',
+    'Beginner-friendly creative art workshops in collaboration with Marquis Beach Resort, exclusively for resort guests. Every Wednesday and Saturday, 4 PM to 6 PM. All materials included.',
   areaServed: {
     '@type': 'Place',
-    name: 'Yazu Goa, Marquis Beach Resort, North Goa, India',
+    name: 'Marquis Beach Resort, North Goa, India',
   },
   sameAs: [BRAND.instagramUrl],
   image: `${siteUrl}/images/hero/hero-seashells.webp`,

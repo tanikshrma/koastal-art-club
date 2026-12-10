@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Palette } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   WHATSAPP_MESSAGES,
@@ -37,14 +37,28 @@ export default function WorkshopCard({
         >
           {/* Framed Upper Photograph Inside Stamp Margin */}
           <div className="relative aspect-square w-full overflow-hidden rounded-[4px] bg-[#E7D8BE]">
-            <Image
-              src={workshop.image}
-              alt={workshop.imageAlt}
-              fill
-              sizes="(min-width: 1280px) 22vw, (min-width: 768px) 32vw, 48vw"
-              referrerPolicy="no-referrer"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-            />
+            {workshop.image ? (
+              <Image
+                src={workshop.image}
+                alt={workshop.imageAlt || workshop.title}
+                fill
+                sizes="(min-width: 1280px) 22vw, (min-width: 768px) 32vw, 48vw"
+                referrerPolicy="no-referrer"
+                className={`object-cover ${workshop.imageObjectPosition ?? 'object-center'} transition-transform duration-500 ease-out group-hover:scale-105`}
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center border border-[#D8C5A8]/65 bg-[#F2E7D5]/80 p-4 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#BC6632]/35 bg-[#FFF9EF]/80 text-[#BC6632]">
+                  <Palette className="h-5 w-5 stroke-[1.6]" aria-hidden="true" />
+                </span>
+                <span className="mt-2.5 font-serif italic text-[16px] leading-[1.2] text-[#10483D]">
+                  {workshop.title}
+                </span>
+                <span className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#252525]/55">
+                  Photo Coming Soon
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Warm Cream Stamp Body */}

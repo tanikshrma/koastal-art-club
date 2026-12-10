@@ -44,9 +44,9 @@ export default function CommunitySection() {
 
         <div className="mt-4 space-y-3.5 text-[15.5px] sm:text-[16px] leading-[1.66] text-[#252525]/88">
           <p>
-            Join us every Wednesday and Saturday from 4 PM to 6 PM at Yazu Goa,
-            Marquis Beach Resort for beginner-friendly creative sessions by the
-            sea.
+            Join us every Wednesday and Saturday from 4 PM to 6 PM at Marquis
+            Beach Resort for beginner-friendly creative sessions exclusively
+            for resort guests in a coastal setting.
           </p>
           <p>
             Have a question about activities, group enquiries, or private
