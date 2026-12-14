@@ -93,7 +93,7 @@ export default function PrivateExperiences({
 
           {/* Right Column: Rotated Polaroid Frame with Masking Tape, Hand-Drawn Accents & Hibiscus */}
           <div className="lg:col-span-7 relative flex justify-center lg:justify-end">
-            <div className="polaroid-float relative w-full max-w-[340px] sm:max-w-[500px] lg:max-w-[590px] px-2 sm:px-6 pt-5 sm:pt-6 pb-8">
+            <div className="polaroid-float relative w-full max-w-[300px] sm:max-w-[390px] lg:max-w-[450px] px-2 sm:px-6 pt-5 sm:pt-6 pb-8">
               {/* Hand-Drawn Teal Burst Accent Top-Left */}
               <div
                 className="pointer-events-none select-none hidden sm:block absolute -left-5 top-5 z-10 w-16 -scale-x-100 -rotate-[12deg]"
@@ -141,14 +141,14 @@ export default function PrivateExperiences({
 
               {/* Rotated Cream Polaroid Frame */}
               <div className="polaroid-reveal polaroid-frame relative rotate-[2deg] rounded-[4px] p-2.5 sm:p-4 pb-8 sm:pb-12 transition-transform duration-500 hover:rotate-[0.6deg]">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9DEC8]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#E9DEC8]">
                   <Image
-                    src="/images/Cozy Shell Painting Workshop.png"
-                    alt="Friends gathered around a wooden workshop table smiling and painting colourful seashells together during a Koastal Art Club session"
+                    src="/images/gallery/group-tropical-shells.webp"
+                    alt="Five smiling friends outdoors amidst tropical greenery proudly displaying their hand-painted coastal scallop shells after a Koastal Art Club workshop"
                     fill
-                    sizes="(min-width: 1024px) 50vw, 92vw"
+                    sizes="(min-width: 1024px) 430px, (min-width: 640px) 370px, 285px"
                     referrerPolicy="no-referrer"
-                    className="object-cover"
+                    className="object-cover object-[50%_20%]"
                   />
                 </div>
               </div>

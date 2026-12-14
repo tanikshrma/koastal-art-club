@@ -134,6 +134,25 @@ export const HERO_BENEFITS = [
 
 export const WORKSHOPS: WorkshopItem[] = [
   {
+    id: 'shell-painting',
+    title: 'Shell Painting',
+    description:
+      'Paint natural seashells with colourful designs and create unique coastal keepsakes to take home.',
+    image: '/images/workshops/shell-painting-floral.webp',
+    imageAlt:
+      'Hands holding two hand-painted purple and pink floral coastal scallop shells finished with gold trim and pearl accents',
+    imageObjectPosition: 'object-center',
+    whatYouWillCreate:
+      'Paint natural seashells with colourful designs and create unique coastal keepsakes to take home.',
+    materialsIncluded: [
+      'Cleaned natural coastal seashells',
+      'Acrylic paints, paint markers & detail brushes',
+      'Protective seal & beginner-friendly support',
+    ],
+    whoIsItFor:
+      'Beginners and guests of all ages wanting to paint a bright, personal Goa keepsake.',
+  },
+  {
     id: 'shell-decoupage',
     title: 'Shell Decoupage',
     description:
@@ -156,10 +175,10 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: 'Concrete Tray Painting',
     description:
       'Personalise your concrete tray with your art and use it for jewellery and other little essentials.',
-    image: '/images/Hand-Painted Floral Portrait Trays.webp',
+    image: '/images/workshops/concrete-tray-painting.webp',
     imageAlt:
-      'Hands holding two brightly hand-painted floral and portrait decorative trays from a Koastal Art Club workshop',
-    imageObjectPosition: 'object-center',
+      'Hand holding a hand-painted pink and cream scalloped concrete trinket tray featuring a bold red lobster and heart border',
+    imageObjectPosition: 'object-[50%_40%]',
     whatYouWillCreate:
       'Personalise your concrete tray with your art and use it for jewellery and other little essentials.',
     materialsIncluded: [
@@ -175,10 +194,10 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: 'Shell Candle Making',
     description:
       'Create a coastal-themed candle, explore different scents and personalise it with your favourite colour to decorate your space.',
-    image: '/images/Pink Resin Shell on a Variegated Leaf.webp',
+    image: '/images/workshops/shell-candle-making.webp',
     imageAlt:
-      'Pink handmade scallop shell candle adorned with mini shells, pearls, and letter beads resting on a variegated tropical leaf',
-    imageObjectPosition: 'object-[50%_62%]',
+      'Four pastel pink, sage, lilac, and sky blue handmade coastal shell candles finished with wicks, pearls, and letter beads',
+    imageObjectPosition: 'object-center',
     whatYouWillCreate:
       'Create a coastal-themed candle, explore different scents and personalise it with your favourite colour to decorate your space.',
     materialsIncluded: [
@@ -213,10 +232,10 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: 'Canvas Painting',
     description:
       'Explore colours, brushstrokes and your imagination on canvas to create a personalised artwork for your home.',
-    image: '/images/Sunset Beachside Painting Picnic.webp',
+    image: '/images/workshops/canvas-painting.webp',
     imageAlt:
-      'Participant painting on a striped coastal mat surrounded by acrylic colours and brushes at sunset by the Goa shoreline',
-    imageObjectPosition: 'object-[50%_62%]',
+      'Vibrant acrylic canvas painting of a sea turtle swimming among pink hibiscus flowers displayed on a tabletop easel with seashells',
+    imageObjectPosition: 'object-[50%_38%]',
     whatYouWillCreate:
       'Explore colours, brushstrokes and your imagination on canvas to create a personalised artwork for your home.',
     materialsIncluded: [
@@ -226,24 +245,6 @@ export const WORKSHOPS: WorkshopItem[] = [
     ],
     whoIsItFor:
       'First-time painters and art lovers wanting an unhurried, guided painting session in a coastal setting.',
-  },
-  {
-    id: 'shell-painting',
-    title: 'Shell Painting',
-    description:
-      'Paint natural seashells with colourful designs and create unique coastal keepsakes to take home.',
-    image: '/images/Cozy Shell Painting Workshop.png',
-    imageAlt:
-      'Participants gathered around a wooden workshop table painting natural seashells with bright coastal colours',
-    whatYouWillCreate:
-      'Paint natural seashells with colourful designs and create unique coastal keepsakes to take home.',
-    materialsIncluded: [
-      'Cleaned natural coastal seashells',
-      'Acrylic paints, paint markers & detail brushes',
-      'Protective seal & beginner-friendly support',
-    ],
-    whoIsItFor:
-      'Beginners and guests of all ages wanting to paint a bright, personal Goa keepsake.',
   },
   {
     id: 'bookmark-painting',
@@ -268,10 +269,10 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: 'Pouch Painting',
     description:
       'Personalise a pouch with your own artistic designs and use it to carry your everyday essentials.',
-    image: '/images/workshops/img_5333.webp',
+    image: '/images/workshops/pouch-painting.webp',
     imageAlt:
-      'Hand-painted canvas zip pouch featuring custom lettering, a golden sun, and blue coastal waves beside painted scallop shells',
-    imageObjectPosition: 'object-[64%_center]',
+      'Two hand-painted striped canvas zip pouches personalised with bright lemons, cherries, bows, and names',
+    imageObjectPosition: 'object-[50%_48%]',
     whatYouWillCreate:
       'Personalise a pouch with your own artistic designs and use it to carry your everyday essentials.',
     materialsIncluded: [
@@ -287,6 +288,10 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: 'Pipe Cleaner Flower Making',
     description:
       'Create colourful handcrafted flowers using pipe cleaners to decorate your space or gift to someone special.',
+    image: '/images/workshops/pipe-cleaner-flowers-bouquet.webp',
+    imageAlt:
+      'Handcrafted bouquet of pink tulips and white coastal daisies sculpted from colourful pipe cleaners and wrapped in crisp white paper',
+    imageObjectPosition: 'object-[50%_46%]',
     whatYouWillCreate:
       'Create colourful handcrafted flowers using pipe cleaners to decorate your space or gift to someone special.',
     materialsIncluded: [
@@ -302,10 +307,10 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: 'Coaster Painting',
     description:
       'Paint and personalise your own coasters to add a creative touch to your coffee table.',
-    image: '/images/Floral Shell Coasters on Sunlit Sand.webp',
+    image: '/images/workshops/coaster-painting-cherry.webp',
     imageAlt:
-      'Four hand-crafted botanical floral shell coasters arranged together on warm sunlit golden sand',
-    imageObjectPosition: 'object-center',
+      'Hand holding a hand-painted scalloped yellow-and-white striped coaster adorned with bright red cherry motifs',
+    imageObjectPosition: 'object-[50%_58%]',
     whatYouWillCreate:
       'Paint and personalise your own coasters to add a creative touch to your coffee table.',
     materialsIncluded: [
@@ -359,74 +364,76 @@ export const WHY_KOASTAL_BENEFITS: WhyBenefit[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'gal-4902',
-    src: '/images/gallery/IMG_4902.webp',
-    alt: 'Workshop participants smiling together at the art table while displaying their hand-painted coastal shells',
-    caption: 'Happy workshop participants sharing their completed shell artwork.',
-    rotationClass: '-rotate-[2deg]',
-    aspect: 'landscape',
-    featured: true,
-  },
-  {
-    id: 'gal-4906',
-    src: '/images/gallery/IMG_4906.webp',
-    alt: 'Group of Koastal Art Club workshop participants standing side by side proudly holding their painted shell keepsakes',
-    caption: 'A joyful group portrait presenting their handmade Goa souvenirs.',
-    rotationClass: 'rotate-[2deg]',
-    aspect: 'landscape',
-    featured: true,
-  },
-  {
-    id: 'gal-4368',
-    src: '/images/gallery/IMG_4368.webp',
-    alt: 'Three smiling participants holding up their painted blue whale and scalloped coastal shell artworks outdoors',
-    caption: 'Bright smiles with freshly painted whale and scallop shell pieces.',
-    rotationClass: '-rotate-[2.5deg]',
-    aspect: 'landscape',
-  },
-  {
-    id: 'gal-1355',
-    src: '/images/gallery/IMG_1355.webp',
-    alt: 'Two workshop participants smiling while presenting their hand-painted turquoise sea turtle wooden bookmarks',
-    caption: 'Custom sea turtle bookmarks crafted with beaded details.',
+    id: 'gal-couple-table',
+    src: '/images/gallery/couple-painting-shells.webp',
+    alt: 'Two participants seated side by side at a sunlit bamboo workshop table covered in acrylic paints while painting seashells',
+    caption: 'Unhurried afternoon brushstrokes surrounded by coastal bamboo warmth.',
     rotationClass: 'rotate-[1.8deg]',
-    aspect: 'landscape',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_28%]',
+  },
+  {
+    id: 'gal-table-shell',
+    src: '/images/gallery/guest-painting-yellow-shell.webp',
+    alt: 'Participant painting a bright yellow scallop shell at a coastal wooden workshop table alongside acrylic tubes and sample shells',
+    caption: 'Bringing sunny yellow tones to life on a natural scallop shell.',
+    rotationClass: '-rotate-[2.1deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_42%]',
+  },
+  {
+    id: 'gal-apron-trays',
+    src: '/images/gallery/apron-portrait-trays.webp',
+    alt: 'Two smiling workshop guests wearing white aprons while displaying their brightly hand-painted scalloped portrait trays',
+    caption: 'Proudly holding up freshly painted scalloped trinket trays.',
+    rotationClass: 'rotate-[2deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_38%]',
+  },
+  {
+    id: 'gal-couple-lanterns',
+    src: '/images/gallery/couple-heart-shell.webp',
+    alt: 'Smiling couple beneath warm woven lanterns showcasing their hand-painted red heart scallop shell keepsake',
+    caption: 'Sweet hand-painted heart details made beneath warm evening lanterns.',
+    rotationClass: '-rotate-[2deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_18%]',
+  },
+  {
+    id: 'gal-lobster-guest',
+    src: '/images/gallery/guest-lobster-shell.webp',
+    alt: 'Smiling guest holding up his freshly hand-painted red lobster coastal scallop shell',
+    caption: 'Playful coastal motifs turning natural shells into conversation pieces.',
+    rotationClass: 'rotate-[2.2deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_20%]',
+  },
+  {
+    id: 'gal-sisters-clay',
+    src: '/images/gallery/participants-clay-charms.webp',
+    alt: 'Two smiling participants displaying tiny colourful handmade clay frogs, bees, and miniature hats in their palms',
+    caption: 'Tiny playful clay figurines crafted with laughter.',
+    rotationClass: '-rotate-[1.6deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_24%]',
+  },
+  {
+    id: 'gal-studio-trio',
+    src: '/images/gallery/trio-studio-crafts.webp',
+    alt: 'Three smiling workshop participants presenting their miniature handmade coastal figurines inside the bright art studio',
+    caption: 'Friendly sessions filled with colour and shared creativity.',
+    rotationClass: 'rotate-[1.5deg]',
+    aspect: 'portrait',
+    objectPositionClass: 'object-[50%_38%]',
   },
   {
     id: 'gal-4329',
     src: '/images/gallery/IMG_4329.webp',
     alt: 'Two women smiling outdoors in lush greenery while holding their floral and ocean-painted scallop shells',
     caption: 'Floral and ocean designs finished with pride during the session.',
-    rotationClass: '-rotate-[1.8deg]',
+    rotationClass: '-rotate-[1.9deg]',
     aspect: 'portrait',
     objectPositionClass: 'object-top',
-  },
-  {
-    id: 'gal-4342',
-    src: '/images/gallery/IMG_4342.webp',
-    alt: 'Two participants outdoors displaying their painted blue whale and golden ray scallop shell trays',
-    caption: 'Handmade coastal keepsakes ready to take home.',
-    rotationClass: 'rotate-[2.6deg]',
-    aspect: 'portrait',
-    objectPositionClass: 'object-top',
-  },
-  {
-    id: 'gal-1347',
-    src: '/images/gallery/IMG_1347.webp',
-    alt: 'Smiling participant presenting her hand-painted teal sea turtle wooden bookmark at an outdoor workshop table',
-    caption: 'Quiet creative focus turning into a keepsake bookmark.',
-    rotationClass: '-rotate-[2.2deg]',
-    aspect: 'portrait',
-    objectPositionClass: 'object-top',
-  },
-  {
-    id: 'gal-4512',
-    src: '/images/gallery/IMG_4512.jpg',
-    alt: 'Participant smiling outdoors while holding his hand-painted pink shell dish adorned with pearl details',
-    caption: 'Every handmade piece carries a personal touch.',
-    rotationClass: 'rotate-[2deg]',
-    aspect: 'portrait',
-    objectPositionClass: 'object-[50%_58%]',
   },
 ];
 

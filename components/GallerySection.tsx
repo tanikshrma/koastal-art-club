@@ -72,43 +72,22 @@ export default function GallerySection({
           </p>
         </div>
 
-        {/* Featured Group Polaroid Row (IMG_4902 & IMG_4906) */}
-        <div className="mt-10 sm:mt-16 mx-auto max-w-[980px] grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 items-center">
+        {/* Compact 3-then-5 Portrait Polaroid Showcase (2×4 on Mobile) */}
+        <div className="mt-9 sm:mt-12 mx-auto max-w-[360px] sm:max-w-[680px] lg:max-w-[920px] grid grid-cols-2 sm:grid-cols-10 gap-3 sm:gap-3.5 lg:gap-4 items-center">
           {GALLERY_PHOTOS.map((photo, index) => {
-            if (!photo.featured) return null;
-            return (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => onOpenLightbox(index)}
-                className={`gallery-polaroid-stagger polaroid-card-sm group relative block w-full rounded-[4px] p-2.5 sm:p-3.5 pb-7 sm:pb-10 text-left cursor-pointer transition-all duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] ${photo.rotationClass}`}
-                aria-label={`Open gallery photo: ${photo.alt}`}
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#E7D8BE]">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 460px, (min-width: 640px) 46vw, 92vw"
-                    referrerPolicy="no-referrer"
-                    className={`object-cover ${photo.objectPositionClass ?? 'object-center'} transition-transform duration-500 group-hover:scale-105`}
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
+            const desktopPlacement =
+              index === 0
+                ? 'sm:col-start-3 sm:col-span-2'
+                : index === 3
+                  ? 'sm:col-start-1 sm:col-span-2'
+                  : 'sm:col-span-2';
 
-        {/* Participant & Workshop Moments Polaroid Row */}
-        <div className="mt-7 sm:mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-5 items-center">
-          {GALLERY_PHOTOS.map((photo, index) => {
-            if (photo.featured) return null;
             return (
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => onOpenLightbox(index)}
-                className={`gallery-polaroid-stagger polaroid-card-sm group relative block w-full rounded-[4px] p-2 sm:p-2.5 pb-6 sm:pb-8 text-left cursor-pointer transition-all duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] ${photo.rotationClass}`}
+                className={`${desktopPlacement} gallery-polaroid-stagger polaroid-card-sm group relative block w-full rounded-[4px] p-1.5 sm:p-1.5 lg:p-2 pb-4 sm:pb-5 text-left cursor-pointer transition-all duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] ${photo.rotationClass}`}
                 aria-label={`Open gallery photo: ${photo.alt}`}
               >
                 <div
@@ -122,7 +101,7 @@ export default function GallerySection({
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(min-width: 1024px) 16vw, (min-width: 768px) 31vw, 48vw"
+                    sizes="(min-width: 1024px) 172px, (min-width: 640px) 18vw, 45vw"
                     referrerPolicy="no-referrer"
                     className={`object-cover ${photo.objectPositionClass ?? 'object-center'} transition-transform duration-500 group-hover:scale-105`}
                   />

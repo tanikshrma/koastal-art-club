@@ -137,29 +137,31 @@ export default function GalleryLightbox({
         </div>
 
         {/* Thumbnail Strip */}
-        <div className="mt-5 flex items-center justify-center gap-2.5 overflow-x-auto max-w-full py-1 px-2">
-          {GALLERY_PHOTOS.map((photo, idx) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => onNavigate(idx)}
-              className={`relative h-14 w-16 shrink-0 overflow-hidden rounded-[4px] border-2 transition-all cursor-pointer ${
-                idx === activeIndex
-                  ? 'border-[#BC6632] scale-105 opacity-100'
-                  : 'border-transparent opacity-60 hover:opacity-90'
-              }`}
-              aria-label={`View gallery photo ${idx + 1}`}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="64px"
-                referrerPolicy="no-referrer"
-                className="object-cover"
-              />
-            </button>
-          ))}
+        <div className="mt-5 w-full overflow-x-auto no-scrollbar py-1 px-2">
+          <div className="mx-auto flex w-max items-center gap-2.5">
+            {GALLERY_PHOTOS.map((photo, idx) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => onNavigate(idx)}
+                className={`relative h-14 w-16 shrink-0 overflow-hidden rounded-[4px] border-2 transition-all cursor-pointer ${
+                  idx === activeIndex
+                    ? 'border-[#BC6632] scale-105 opacity-100'
+                    : 'border-transparent opacity-60 hover:opacity-90'
+                }`}
+                aria-label={`View gallery photo ${idx + 1}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="64px"
+                  referrerPolicy="no-referrer"
+                  className={`object-cover ${photo.objectPositionClass ?? 'object-center'}`}
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

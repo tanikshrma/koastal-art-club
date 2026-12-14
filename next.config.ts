@@ -24,7 +24,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
   typescript: {
@@ -48,10 +47,18 @@ const nextConfig: NextConfig = {
     if (config.output) {
       config.output.chunkLoadTimeout = 120000;
     }
-    if (dev && process.env.DISABLE_HMR === 'true') {
-      config.watchOptions = {
-        ignored: /.*/,
-      };
+    if (dev) {
+      config.watchOptions =
+        process.env.DISABLE_HMR === 'true'
+          ? { ignored: /.*/ }
+          : {
+              ignored: [
+                '**/node_modules/**',
+                '**/.next/**',
+                '**/public/**',
+                '**/src/**',
+              ],
+            };
     }
     return config;
   },
