@@ -11,14 +11,14 @@ export default function CommunitySection() {
     BRAND.whatsappCommunityUrl || buildWhatsAppUrl(WHATSAPP_MESSAGES.general);
 
   return (
-    <div className="reveal-section flex flex-col sm:flex-row items-center sm:items-start gap-7 xl:gap-9 lg:pr-8 xl:pr-12">
-      {/* Organic Hand-Torn Cutout Photograph of Painted Portrait Craft Close-Up */}
-      <div className="community-portrait-reveal relative h-52 w-52 sm:h-56 sm:w-56 xl:h-[248px] xl:w-[248px] shrink-0">
+    <div className="reveal-section flex flex-col-reverse sm:flex-row items-center gap-7 xl:gap-9 lg:pr-8 xl:pr-12">
+      {/* Organic Hand-Torn Cutout Photograph of Flamingo Heart Canvas Painting */}
+      <div className="community-portrait-reveal relative w-[200px] sm:w-[205px] lg:w-[196px] xl:w-[224px] aspect-[800/1153] shrink-0">
         <Image
-          src="/images/Painted Portrait Cookie Close-Up.png"
-          alt="Hand painting a scalloped coral-pink floral portrait tray with delicate botanical accents over coastal beach sand"
+          src="/images/flamingo-heart-canvas-painting.webp"
+          alt="Artist hand-painting a coastal canvas of two pink flamingos forming a heart amidst tropical palm leaves on sunlit sand"
           fill
-          sizes="(min-width: 1280px) 256px, 224px"
+          sizes="(min-width: 1280px) 224px, (min-width: 1024px) 196px, 205px"
           referrerPolicy="no-referrer"
           className="object-contain drop-shadow-[0_14px_24px_rgba(16,72,61,0.16)]"
         />

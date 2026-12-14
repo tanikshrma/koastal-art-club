@@ -90,20 +90,29 @@ export default function GallerySection({
                 className={`${desktopPlacement} gallery-polaroid-stagger polaroid-card-sm group relative block w-full rounded-[4px] p-1.5 sm:p-1.5 lg:p-2 pb-4 sm:pb-5 text-left cursor-pointer transition-all duration-300 hover:z-20 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10483D] ${photo.rotationClass}`}
                 aria-label={`Open gallery photo: ${photo.alt}`}
               >
-                <div
-                  className={`relative w-full overflow-hidden rounded-[2px] bg-[#E7D8BE] ${
-                    photo.aspect === 'landscape'
-                      ? 'aspect-[4/3]'
-                      : 'aspect-[3/4]'
-                  }`}
-                >
+                <div className="relative w-full aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E7D8BE]">
+                  {photo.aspect === 'landscape' && (
+                    <Image
+                      src={photo.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 172px, (min-width: 640px) 18vw, 45vw"
+                      referrerPolicy="no-referrer"
+                      aria-hidden="true"
+                      className="object-cover scale-125 blur-xl opacity-80 pointer-events-none"
+                    />
+                  )}
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes="(min-width: 1024px) 172px, (min-width: 640px) 18vw, 45vw"
                     referrerPolicy="no-referrer"
-                    className={`object-cover ${photo.objectPositionClass ?? 'object-center'} transition-transform duration-500 group-hover:scale-105`}
+                    className={`${
+                      photo.aspect === 'landscape'
+                        ? 'object-contain object-center relative z-10'
+                        : `object-cover ${photo.objectPositionClass ?? 'object-center'}`
+                    } transition-transform duration-500 group-hover:scale-105`}
                   />
                 </div>
               </button>

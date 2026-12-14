@@ -98,30 +98,33 @@ export default function GalleryLightbox({
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          <div
-            className={`polaroid-frame w-full rounded-[4px] p-3 sm:p-4 pb-6 sm:pb-7 ${
-              current.aspect === 'landscape'
-                ? 'max-w-[580px]'
-                : 'max-w-[420px]'
-            }`}
-          >
-            <div
-              className={`relative w-full overflow-hidden rounded-[2px] bg-[#E7D8BE] ${
-                current.aspect === 'landscape'
-                  ? 'aspect-[4/3]'
-                  : 'aspect-[3/4]'
-              }`}
-            >
+          <div className="polaroid-frame w-full max-w-[420px] rounded-[4px] p-3 sm:p-4 pb-6 sm:pb-7">
+            <div className="relative w-full aspect-[3/4] overflow-hidden rounded-[2px] bg-[#E7D8BE]">
+              {current.aspect === 'landscape' && (
+                <Image
+                  src={current.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 420px, 90vw"
+                  referrerPolicy="no-referrer"
+                  aria-hidden="true"
+                  className="object-cover scale-125 blur-2xl opacity-80 pointer-events-none"
+                />
+              )}
               <Image
                 src={current.src}
                 alt={current.alt}
                 fill
-                sizes="(min-width: 768px) 640px, 90vw"
+                sizes="(min-width: 768px) 420px, 90vw"
                 referrerPolicy="no-referrer"
-                className={`object-cover ${current.objectPositionClass ?? 'object-center'}`}
+                className={
+                  current.aspect === 'landscape'
+                    ? 'object-contain object-center relative z-10'
+                    : `object-cover ${current.objectPositionClass ?? 'object-center'}`
+                }
               />
             </div>
-            <p className="mt-4 text-center font-serif italic text-[19px] sm:text-[21px] text-[#10483D]">
+            <p className="mt-4 min-h-[3.25rem] flex items-center justify-center text-center font-serif italic text-[19px] sm:text-[21px] text-[#10483D]">
               {current.caption}
             </p>
           </div>
